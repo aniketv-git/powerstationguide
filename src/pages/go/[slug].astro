@@ -16,25 +16,7 @@ interface Props {
 
 const { station } = Astro.props;
 
-// Map slugs to known Amazon ASINs for direct product links
-const asinMap: Record<string, string> = {
-  'jackery-explorer-300-plus': 'B0CX4SP5QG',
-  'jackery-explorer-1000-plus': 'B0CX4PL5Q5',
-  'ecoflow-delta-2-max': 'B0BZ74Y4W6',
-  'ecoflow-river-2': 'B0BH2RNHZS',
-  'ecoflow-river-2-pro': 'B0BT3H7DCP',
-  'bluetti-ac200max': 'B09PB32P49',
-  'bluetti-eb3a': 'B09YRGMHQ4',
-  'anker-solix-c1000': 'B0BZ621GBF',
-  'goal-zero-yeti-500x': 'B08K2YCJD3',
-  'goal-zero-yeti-1500x': 'B08PDWGKWF',
-};
-
-const TAG = 'powerstationguide-20';
-const asin = asinMap[station.slug];
-const affiliateUrl = asin
-  ? `https://www.amazon.com/dp/${asin}?tag=${TAG}`
-  : `https://www.amazon.com/s?k=${encodeURIComponent(station.name)}&tag=${TAG}`;
+const affiliateUrl = station.affiliate_url;
 ---
 
 <!DOCTYPE html>
