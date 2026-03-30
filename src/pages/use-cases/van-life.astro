@@ -1,0 +1,485 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import powerStations from '../../data/power-stations.json';
+
+const vanProducts = powerStations
+  .filter(p => p.best_for?.includes('van') || p.best_for?.includes('RV') || p.capacity_wh >= 800)
+  .slice(0, 6);
+
+const title = 'Best Portable Power Stations for Van Life & RVs';
+const description = 'Complete guide to power systems for van life. 12V vs AC power, solar integration, space constraints, and daily power planning for full-time mobile living.';
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="use-case-container">
+    <Breadcrumbs items={[
+      { label: 'Home', href: '/' },
+      { label: 'Use Cases', href: '/use-cases' },
+      { label: 'Van Life', href: '#' }
+    ]} />
+
+    <article class="use-case-article">
+      <header class="article-header">
+        <h1>{title}</h1>
+        <p class="intro-text">
+          Van life demands a different approach to power than temporary camping or emergency backup. You're living full-time in a confined space, often away from charging infrastructure, with continuous power demands from refrigeration, heating, lighting, and work equipment. This guide covers building a sustainable power system for mobile living.
+        </p>
+      </header>
+
+      <section class="content-section">
+        <h2>The Unique Challenges of Van Power Systems</h2>
+        <p>
+          Van life power is fundamentally different from RVs with onboard generators. You're optimizing for space efficiency, silent operation, sustainable daily use, and the ability to live off-grid for extended periods. This means rethinking traditional power approaches.
+        </p>
+
+        <h3>Space Constraints</h3>
+        <p>
+          Van interiors are cramped. Your power system can't occupy valuable living space. A 100-pound lithium power station takes up a full cabinet or under-bed storage spot. RVs can hide battery systems in basement compartments; vans require you to be creative. This drives choices toward mid-size power stations (2-4kWh) rather than massive capacity. You're seeking efficiency and smart power management, not raw capacity.
+        </p>
+
+        <h3>Weight Distribution</h3>
+        <p>
+          Every pound in a van affects handling, acceleration, and fuel economy. A 1000-pound power station installation is genuinely heavy. Most vans have payload capacities of 1,500-2,500 pounds. Water systems, propane, fresh food, and belongings eat into this. Weight positioning matters too—batteries low and centered improves handling. Unlike homes where weight is irrelevant, van weight affects your actual mobility and safety.
+        </p>
+
+        <h3>Heat Management</h3>
+        <p>
+          Van interiors are metal boxes that heat up quickly. Lithium batteries perform poorly when hot and degrade faster at elevated temperatures. Summer interior temperatures in a parked van can reach 140°F. This requires installing batteries in cooler locations (under the van, in shaded external boxes) or accepting reduced performance during hot weather. Many van lifers trade living space for climate-controlled battery storage.
+        </p>
+
+        <h3>Continuous Drain</h3>
+        <p>
+          Unlike camping where you use your power station for a weekend, van living means continuous draw from the same system. Your refrigerator runs 24/7. Your lighting is always available. The parasitic drains that are negligible over a weekend become significant over weeks and months. A 0.5W standby draw becomes 12Wh per day, or 360Wh per month. That might seem small, but it adds up.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>12V Direct vs AC Power: The Core Decision</h2>
+        <p>
+          This is the most important decision for van power systems. You need to understand the tradeoff between 12V direct power and AC with an inverter.
+        </p>
+
+        <h3>12V Direct Power Systems</h3>
+        <p>
+          Many van lifers use 12V DC power directly from their battery bank without inverting to AC. This includes:
+        </p>
+        <ul>
+          <li>LED lights (12V or 5V USB)</li>
+          <li>Refrigerators (many 12V compressor models available)</li>
+          <li>Water pumps (12V)</li>
+          <li>Fans (12V)</li>
+          <li>Laptop chargers (12V USB-C or via USB)</li>
+          <li>Phone chargers (5V USB)</li>
+        </ul>
+
+        <p>
+          The advantage is efficiency. Direct 12V power avoids inverter losses (typically 10-15%), meaning more battery capacity translates to longer runtime. Disadvantage: you're limited to 12V-compatible devices, and your device selection becomes limited.
+        </p>
+
+        <h3>AC via Inverter</h3>
+        <p>
+          Most van lifers use AC inverters to convert 12V battery power to 120V AC. This lets you use standard appliances: instant pot, coffee maker, toaster, microwave. The catch is 10-15% inverter loss, meaning your actual usable capacity is slightly reduced.
+        </p>
+
+        <p>
+          For van life, hybrid systems are practical: 12V direct for always-on loads (fridge, lights, water pump) and 120V AC for occasional high-power loads (cooking, water heating). This balances efficiency and convenience.
+        </p>
+
+        <h3>Typical Van Power Budget</h3>
+        <p>
+          A sustainable van power system handles these daily loads:
+        </p>
+        <ul>
+          <li>Refrigerator (24/7): 30-50W average = 720-1200Wh/day</li>
+          <li>Lighting (5 hours): 40W average = 200Wh/day</li>
+          <li>Water pump (intermittent, ~1 hour): 20W = 20Wh/day</li>
+          <li>Fan/ventilation (10 hours): 30W = 300Wh/day</li>
+          <li>Work laptop (4 hours): 20W = 80Wh/day</li>
+          <li>Phone/device charging: 50Wh/day</li>
+          <li>Entertainment/misc: 200Wh/day</li>
+          <li><strong>Daily total: ~2,600Wh/day average</strong></li>
+        </ul>
+
+        <p>
+          This suggests a 3000-4000Wh power station as a practical minimum for van life. Less than this, and you're constantly managing power. More than this gives you comfortable buffer and bad-weather resilience.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Space-Efficient Refrigeration</h2>
+        <p>
+          Your refrigerator is often your single largest power consumer and most important appliance. Van fridge choices dramatically affect your power system design.
+        </p>
+
+        <h3>Thermoelectric Coolers</h3>
+        <p>
+          Small thermoelectric coolers (like car coolers scaled up) use 40-60W and keep contents at 30-40°F cooler than ambient. They're not true refrigerators but adequate for keeping food and drinks cool. Advantage: simple, no moving parts, quiet. Disadvantage: limited cooling power, unreliable in hot climates, modest food storage capacity. Cost: $200-500.
+        </p>
+
+        <h3>Compressor Refrigerators (12V/24V)</h3>
+        <p>
+          12V or 24V compressor fridges use 40-60W continuous but provide actual refrigeration down to 38°F. Brands like Dometic, Vitrifrigo, and Engel make quality units specifically for vans. They work reliably in hot climates, have reasonable interior space, and are quiet. Cost: $800-2000. This is the choice of most serious van lifers.
+        </p>
+
+        <h3>Absorption Refrigerators (Propane/Electric)</h3>
+        <p>
+          Traditional RV fridges using propane or electric elements are less efficient with batteries but work well if you have propane onboard. Many van lifers use propane heat and electric backup for summer. These work with moderate power draw (300-400W when heating) and propane (0.5-1 gallon per week).
+        </p>
+
+        <p>
+          For most van lifers, a quality 12V compressor fridge (Dometic CFX series, Vitrifrigo, Engel) is the sweet spot. It's efficient, reliable, and fits in standard van spaces. Pair it with a 3000-4000Wh power station and you have reliable refrigeration with daily solar recharge.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Solar Integration for Van Life</h2>
+        <p>
+          Unlike emergency backup where solar is supplementary, van life solar is essential. You'll drive through sunshine, park at rest stops, and camp in various conditions. Solar panels allow true off-grid living.
+        </p>
+
+        <h3>Roof-Mounted Solar</h3>
+        <p>
+          Most van lifers install 400-800W of roof-mounted solar panels. A 400W array in good sunlight generates 1600-2400Wh daily, matching your 2600Wh daily consumption on most days. In cloudy climates or winter, generation drops to 30-50% of optimal.
+        </p>
+
+        <p>
+          Installation requires structural modification: drilling roof holes, waterproofing, running electrical conduit. This is permanent and affects van resale value. Most van lifers accept this tradeoff for energy independence.
+        </p>
+
+        <p>
+          Cost for 400W roof system: $3,000-5,000 installed (including controller, wiring, breakers). DIY reduces this to $2,000-3,000.
+        </p>
+
+        <h3>Portable Solar Panels</h3>
+        <p>
+          Some van lifers use 200-300W of portable panels that they position toward the sun when parked. This avoids permanent roof modifications and works well for part-time travelers. Disadvantage: panels need manual repositioning, they take up storage space, and they're less convenient than permanent installation.
+        </p>
+
+        <p>
+          200W portable system costs $800-1200 and generates 800-1200Wh on a good day.
+        </p>
+
+        <h3>Calculating Solar Requirements</h3>
+        <p>
+          For sustainable van life, match your solar generation to your daily consumption. If you use 2600Wh daily, a 400W array should generate enough in most seasons (accounting for weather and seasonal variation). This creates:
+        </p>
+        <ul>
+          <li>Summer surplus: Charge batteries during day, use at night, sell excess to campground if possible</li>
+          <li>Spring/Fall: Roughly balanced, use solar generation directly</li>
+          <li>Winter: Deficit, draw down battery reserves, supplement with shore power or generator</li>
+        </ul>
+
+        <p>
+          Many van lifers accept winter deficits by staying in areas with more sun, finding campgrounds with 30A shore power hookups, or carrying a backup propane heater to reduce electrical heating demands.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Power Management Strategies for Van Life</h2>
+
+        <h3>Time-of-Use Shifting</h3>
+        <p>
+          Run high-power tasks (cooking, showers, charging) during daytime when solar is generating. Use battery power for essential loads (fridge, lights) day and night. This spreads the load and improves overall efficiency.
+        </p>
+
+        <h3>Propane Backup</h3>
+        <p>
+          Many van lifers pair electric power with propane. Propane heaters, cooktops, and water heaters reduce electrical draw. A small propane tank (5-10 lbs) provides weeks of cooking and heating backup. This diversification improves resilience.
+        </p>
+
+        <h3>Generator Backup</h3>
+        <p>
+          A small 2000-3000W portable generator ($400-800) provides emergency power and charges your batteries on cloudy days. Most van lifers carry one but rarely use it. The peace of mind is worth the weight and storage space.
+        </p>
+
+        <h3>Minimalism with Purpose</h3>
+        <p>
+          Van life forces prioritization. You can't use every appliance you own. Choose tools that earn their weight: a single high-quality laptop instead of multiple computers, combination cooking appliances (instant pot vs rice cooker + slow cooker), digital entertainment over physical media.
+        </p>
+
+        <h3>Low-Power Lighting</h3>
+        <p>
+          Modern LED lighting is essential. Replace any incandescent bulbs immediately. Use dimmable LEDs for ambiance. Plan lighting for specific tasks: bright overhead for cooking, warm accent lighting for relaxation. This reduces average power draw substantially.
+        </p>
+
+        <h3>Monitor Everything</h3>
+        <p>
+          Install a battery monitor showing state of charge, current draw, time remaining, and cumulative daily use. Knowing you're using 2000Wh/day helps you adjust behavior. It's harder to be wasteful when you see real-time consumption.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Handling Cold & Heat Extremes</h2>
+
+        <h3>Winter Power Challenges</h3>
+        <p>
+          Cold weather affects van power systems in multiple ways:
+        </p>
+        <ul>
+          <li>Lithium batteries become inefficient below 32°F and refuse to charge below 0°C. Blanket heaters or battery heaters maintain operating temperature.</li>
+          <li>Heating demands spike. A 500W ceramic heater running 4 hours = 2000Wh, nearly your entire daily budget.</li>
+          <li>Solar generation drops dramatically (60-80% less than summer).</li>
+          <li>Shorter days mean longer dark periods requiring battery power.</li>
+        </ul>
+
+        <p>
+          Winter van life strategies: Stay in warmer climates (Arizona, California coast, southern US), reduce heating needs with propane, use multiple blanket heaters instead of space heaters, cover windows with insulated shades at night to retain heat.
+        </p>
+
+        <h3>Summer Power Challenges</h3>
+        <p>
+          Heat creates its own problems:
+        </p>
+        <ul>
+          <li>Batteries overheat, reducing capacity and lifespan. External shading or cooling systems help.</li>
+          <li>AC doesn't work in vans (you'd need 3000W+ inverter and AC compressor draws too much power).</li>
+          <li>Cooling is managed with fans and ventilation. Power draw remains manageable (50-100W).</li>
+          <li>Solar generation is strong but battery charging becomes slower due to heat throttling.</li>
+        </ul>
+
+        <p>
+          Summer strategies: Install shade cloth over roof panels, use ventilation fans, park in shaded areas, run cooling during peak sun hours when solar generation is highest, carry a 12V portable air cooler as backup.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Daily Power Planning for Van Life</h2>
+        <p>
+          Successful van lifers plan their power budget like fuel budgets in traditional travel:
+        </p>
+
+        <h3>Morning Assessment</h3>
+        <p>
+          Check your battery percentage. If below 70%, plan to park in sun and charge throughout the day. If below 50%, consider finding shore power or running your generator. If above 80%, plan normal activities.
+        </p>
+
+        <h3>Activity Planning</h3>
+        <p>
+          Match high-power activities to sun availability:
+        </p>
+        <ul>
+          <li>Morning: Make coffee/tea (quick heating), check work email (laptop charging)</li>
+          <li>Midday: Largest meal (cooking uses AC), water heating, charge devices, run fans</li>
+          <li>Evening: Light meals, entertainment, reduced power consumption</li>
+          <li>Night: Essential loads only (fridge, lighting, fans)</li>
+        </ul>
+
+        <h3>Weekly Assessment</h3>
+        <p>
+          Track average daily consumption. If it's creeping above your sustainable level, identify and cut power-hungry activities. Comfort is important, but not at the cost of system sustainability.
+        </p>
+
+        <h3>Seasonal Adjustments</h3>
+        <p>
+          Winter: Find shore power hookups, stay in southern regions, reduce heating load. Spring/Fall: Standard operations, near-perfect balance. Summer: Embrace higher AC/fan use, enjoy solar abundance, consider working/camped locations with shade.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Total System Cost & Investment</h2>
+        <p>
+          Budget for a complete van power system:
+        </p>
+
+        <div class="cost-breakdown">
+          <div class="cost-item">
+            <span class="cost-category">Power Station (3-4kWh)</span>
+            <span class="cost-value">$3,000-4,000</span>
+          </div>
+          <div class="cost-item">
+            <span class="cost-category">Solar Panels (400W)</span>
+            <span class="cost-value">$2,500-3,500</span>
+          </div>
+          <div class="cost-item">
+            <span class="cost-category">Installation Labor</span>
+            <span class="cost-value">$1,000-2,000</span>
+          </div>
+          <div class="cost-item">
+            <span class="cost-category">Wiring, Controller, Breakers</span>
+            <span class="cost-value">$500-1,000</span>
+          </div>
+          <div class="cost-item">
+            <span class="cost-category">12V Compressor Fridge</span>
+            <span class="cost-value">$1,200-2,000</span>
+          </div>
+          <div class="cost-item">
+            <span class="cost-category">Portable Generator (backup)</span>
+            <span class="cost-value">$400-800</span>
+          </div>
+          <div class="cost-item cost-total">
+            <span class="cost-category">Total Investment</span>
+            <span class="cost-value">$9,000-13,000</span>
+          </div>
+        </div>
+
+        <p>
+          This is a significant investment, but it enables true energy independence. Compare it to years of campground fees ($30-60/night × 365 = $11,000-22,000/year) and shore power is often the better investment. Amortized over 5-10 years of van life, the cost becomes reasonable.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Maintenance & Long-Term Reliability</h2>
+        <ul>
+          <li><strong>Monthly:</strong> Check battery terminals for corrosion, verify solar panel cleanliness, test inverter operation</li>
+          <li><strong>Quarterly:</strong> Full system load test, verify charge controller settings, inspect wiring for damage</li>
+          <li><strong>Annually:</strong> Professional inspection if possible, firmware updates, consider re-torquing roof panel mounts</li>
+          <li><strong>As Needed:</strong> Replace corroded cables, update firmware, recalibrate battery monitors</li>
+        </ul>
+
+        <p>
+          Reliability is critical in van life. A failed power system leaves you stranded. Budget for professional maintenance annually if possible, and keep spare critical components (fuses, breakers, cables) onboard.
+        </p>
+      </section>
+
+      <section class="content-section cta-section">
+        <h2>Ready to Build Your Van Power System?</h2>
+        <p>
+          Choose a power station that matches your daily consumption (2600Wh recommended minimum), pair it with 400W+ of solar, and add a quality 12V compressor fridge. This creates a sustainable, independent power system for years of van life.
+        </p>
+      </section>
+    </article>
+
+    {vanProducts.length > 0 && (
+      <section class="products-section">
+        <h2>Best Power Stations for Van Life</h2>
+        <div class="product-grid">
+          {vanProducts.map(product => (
+            <ProductCard product={product} />
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  .use-case-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+
+  .article-header {
+    margin-bottom: 3rem;
+  }
+
+  .article-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: #1a1a1a;
+  }
+
+  .intro-text {
+    font-size: 1.1rem;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .content-section {
+    margin-bottom: 3rem;
+    line-height: 1.8;
+    color: #333;
+  }
+
+  .content-section h2 {
+    font-size: 1.8rem;
+    margin: 2rem 0 1rem;
+    color: #1a1a1a;
+  }
+
+  .content-section h3 {
+    font-size: 1.3rem;
+    margin: 1.5rem 0 0.75rem;
+    color: #1a1a1a;
+  }
+
+  .content-section p {
+    margin-bottom: 1rem;
+    text-align: justify;
+  }
+
+  .content-section ul {
+    margin: 1.5rem 0;
+    padding-left: 2rem;
+  }
+
+  .content-section li {
+    margin-bottom: 0.75rem;
+  }
+
+  .cost-breakdown {
+    background: #f9f9f9;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin: 2rem 0;
+  }
+
+  .cost-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #eee;
+  }
+
+  .cost-item.cost-total {
+    border-bottom: none;
+    border-top: 2px solid #333;
+    margin-top: 0.5rem;
+    padding-top: 1rem;
+    font-weight: 600;
+    font-size: 1.1rem;
+  }
+
+  .cost-category {
+    color: #666;
+  }
+
+  .cost-value {
+    color: #2196F3;
+    font-weight: 600;
+  }
+
+  .cta-section {
+    background: #e3f2fd;
+    padding: 2rem;
+    border-radius: 8px;
+    text-align: center;
+  }
+
+  .products-section {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid #eee;
+  }
+
+  .products-section h2 {
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 2rem;
+  }
+
+  @media (max-width: 768px) {
+    .article-header h1 {
+      font-size: 1.8rem;
+    }
+
+    .content-section h2 {
+      font-size: 1.5rem;
+    }
+
+    .cost-item {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+  }
+</style>

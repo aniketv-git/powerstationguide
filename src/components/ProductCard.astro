@@ -1,0 +1,137 @@
+---
+import RatingStars from './RatingStars.astro';
+
+interface Product {
+  name: string;
+  slug: string;
+  brand: string;
+  capacity_wh: number;
+  output_watts: number;
+  price: number;
+  rating: number;
+  badge?: string;
+  image?: string;
+  affiliate_url: string;
+  best_for?: string[];
+  weight_lbs?: number;
+}
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+---
+
+<div class="bg-white rounded-lg shadow-md hover:shadow-xl transition-shadow overflow-hidden flex flex-col h-full">
+  <!-- Image Container with Badge -->
+  <div class="relative bg-gray-100 aspect-video overflow-hidden">
+    {
+      product.image ? (
+        <img
+          src={product.image}
+          alt={product.name}
+          loading="lazy"
+          class="w-full h-full object-cover hover:scale-105 transition-transform"
+        />
+      ) : (
+        <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-slate-200 to-slate-100">
+          <span class="text-gray-400 text-sm">No image available</span>
+        </div>
+      )
+    }
+    {
+      product.badge && (
+        <div class="absolute top-3 right-3 bg-amber-400 text-slate-900 px-3 py-1 rounded-full text-xs font-bold">
+          {product.badge}
+        </div>
+      )
+    }
+  </div>
+
+  <!-- Content -->
+  <div class="flex flex-col flex-grow p-4 sm:p-6">
+    <!-- Brand -->
+    <p class="text-xs font-semibold text-amber-600 mb-1 uppercase tracking-wider">
+      {product.brand}
+    </p>
+
+    <!-- Product Name -->
+    <h3 class="text-lg font-bold font-jakarta text-slate-900 mb-3 line-clamp-2">
+      <a href={`/reviews/${product.slug}`} class="hover:text-amber-600 transition-colors">
+        {product.name}
+      </a>
+    </h3>
+
+    <!-- Key Specs -->
+    <div class="grid grid-cols-2 gap-3 mb-4 text-sm">
+      <div class="bg-gray-50 p-2 rounded">
+        <p class="text-gray-600 text-xs">Capacity</p>
+        <p class="font-bold text-slate-900">{product.capacity_wh.toLocaleString()} Wh</p>
+      </div>
+      <div class="bg-gray-50 p-2 rounded">
+        <p class="text-gray-600 text-xs">Output</p>
+        <p class="font-bold text-slate-900">{product.output_watts.toLocaleString()}W</p>
+      </div>
+    </div>
+
+    <!-- Rating -->
+    <div class="mb-4">
+      <RatingStars rating={product.rating} />
+    </div>
+
+    <!-- Price -->
+    <p class="text-2xl font-bold text-slate-900 mb-4">
+      ${product.price.toLocaleString()}
+    </p>
+
+    <!-- Best For Tags -->
+    {
+      product.best_for && product.best_for.length > 0 && (
+        <div class="flex flex-wrap gap-2 mb-4">
+          {product.best_for.slice(0, 2).map((tag) => (
+            <span class="text-xs bg-slate-100 text-slate-700 px-2 py-1 rounded-full">
+              {tag}
+            </span>
+          ))}
+        </div>
+      )
+    }
+
+    <!-- Buttons -->
+    <div class="flex flex-col gap-2 mt-auto">
+      <a
+        href={`/reviews/${product.slug}`}
+        class="block text-center px-4 py-2 border-2 border-slate-900 text-slate-900 font-bold rounded-lg hover:bg-slate-900 hover:text-white transition-colors"
+      >
+        View Review
+      </a>
+      <a
+        href={product.affiliate_url}
+        target="_blank"
+        rel="nofollow sponsored"
+        class="block text-center px-4 py-2 bg-gradient-to-r from-amber-400 to-amber-500 text-slate-900 font-bold rounded-lg hover:from-amber-500 hover:to-amber-600 transition-all shadow-md hover:shadow-lg"
+      >
+        Check Price
+      </a>
+    </div>
+
+    <!-- Affiliate Disclosure -->
+    <p class="text-xs text-gray-500 text-center mt-3">
+      Affiliate link
+    </p>
+  </div>
+</div>
+
+<style>
+  .font-jakarta {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+</style>

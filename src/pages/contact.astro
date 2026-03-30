@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+
+const title = 'Contact Us — PowerStation.Guide';
+const description = 'Get in touch with the PowerStation.Guide team. Questions about our reviews, partnership inquiries, or general feedback.';
+---
+
+<BaseLayout title={title} description={description}>
+  <Breadcrumbs items={[
+    { label: 'Home', url: '/' },
+    { label: 'Contact', url: '/contact' }
+  ]} />
+
+  <div class="max-w-3xl mx-auto px-4 py-12">
+    <h1 class="text-4xl font-bold text-gray-900 mb-6">Contact Us</h1>
+
+    <p class="text-lg text-gray-600 mb-8">
+      Have a question about one of our reviews? Want to suggest a product for testing? We'd love to hear from you.
+    </p>
+
+    <div class="bg-white rounded-xl border border-gray-200 p-8 mb-8">
+      <h2 class="text-2xl font-semibold text-gray-900 mb-4">Get in Touch</h2>
+      <p class="text-gray-600 mb-6">
+        The best way to reach us is by email. We typically respond within 1-2 business days.
+      </p>
+      <a
+        href="mailto:hello@powerstation.guide"
+        class="inline-flex items-center gap-2 bg-amber-500 text-white px-6 py-3 rounded-lg font-medium hover:bg-amber-600 transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        </svg>
+        hello@powerstation.guide
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-gray-50 rounded-xl p-6">
+        <h3 class="font-semibold text-gray-900 mb-2">Product Testing</h3>
+        <p class="text-sm text-gray-600">
+          Are you a manufacturer? We accept products for independent, hands-on review. No pay-for-play — our reviews are always honest.
+        </p>
+      </div>
+      <div class="bg-gray-50 rounded-xl p-6">
+        <h3 class="font-semibold text-gray-900 mb-2">Corrections</h3>
+        <p class="text-sm text-gray-600">
+          Found an error in one of our reviews or spec tables? Let us know and we'll update it promptly.
+        </p>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

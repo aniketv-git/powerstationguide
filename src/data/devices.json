@@ -1,0 +1,198 @@
+[
+  {
+    "name": "Smartphone",
+    "slug": "smartphone",
+    "category": "phones",
+    "typical_watts": 5,
+    "description": "Standard smartphone charging via USB"
+  },
+  {
+    "name": "Phone (Fast Charge)",
+    "slug": "phone-fast-charge",
+    "category": "phones",
+    "typical_watts": 18,
+    "description": "Fast-charging a modern smartphone"
+  },
+  {
+    "name": "Tablet",
+    "slug": "tablet",
+    "category": "phones",
+    "typical_watts": 15,
+    "description": "iPad or Android tablet charging"
+  },
+  {
+    "name": "Laptop",
+    "slug": "laptop",
+    "category": "laptops",
+    "typical_watts": 60,
+    "description": "Standard ultrabook or work laptop"
+  },
+  {
+    "name": "Gaming Laptop",
+    "slug": "gaming-laptop",
+    "category": "laptops",
+    "typical_watts": 150,
+    "description": "High-performance gaming or workstation laptop"
+  },
+  {
+    "name": "CPAP Machine",
+    "slug": "cpap",
+    "category": "medical",
+    "typical_watts": 50,
+    "description": "Sleep apnea CPAP machine without heated humidifier"
+  },
+  {
+    "name": "Nebulizer",
+    "slug": "nebulizer",
+    "category": "medical",
+    "typical_watts": 35,
+    "description": "Portable medical nebulizer"
+  },
+  {
+    "name": "Mini Fridge",
+    "slug": "mini-fridge",
+    "category": "kitchen",
+    "typical_watts": 60,
+    "description": "Compact mini fridge or cooler"
+  },
+  {
+    "name": "Full-Size Fridge",
+    "slug": "full-fridge",
+    "category": "kitchen",
+    "typical_watts": 150,
+    "description": "Standard household refrigerator"
+  },
+  {
+    "name": "Coffee Maker",
+    "slug": "coffee-maker",
+    "category": "kitchen",
+    "typical_watts": 1000,
+    "description": "Drip coffee maker or single-serve brewer"
+  },
+  {
+    "name": "Microwave",
+    "slug": "microwave",
+    "category": "kitchen",
+    "typical_watts": 1200,
+    "description": "Standard countertop microwave oven"
+  },
+  {
+    "name": "Toaster",
+    "slug": "toaster",
+    "category": "kitchen",
+    "typical_watts": 850,
+    "description": "Two-slice toaster"
+  },
+  {
+    "name": "Electric Kettle",
+    "slug": "electric-kettle",
+    "category": "kitchen",
+    "typical_watts": 1500,
+    "description": "Standard electric water kettle"
+  },
+  {
+    "name": "LED Light",
+    "slug": "led-light",
+    "category": "lighting",
+    "typical_watts": 10,
+    "description": "LED lamp or lantern"
+  },
+  {
+    "name": "String Lights",
+    "slug": "string-lights",
+    "category": "lighting",
+    "typical_watts": 25,
+    "description": "Decorative LED string lights"
+  },
+  {
+    "name": "TV 42\"",
+    "slug": "tv-42",
+    "category": "entertainment",
+    "typical_watts": 80,
+    "description": "42-inch LED television"
+  },
+  {
+    "name": "TV 65\"",
+    "slug": "tv-65",
+    "category": "entertainment",
+    "typical_watts": 120,
+    "description": "65-inch LED television"
+  },
+  {
+    "name": "Gaming Console",
+    "slug": "gaming-console",
+    "category": "entertainment",
+    "typical_watts": 200,
+    "description": "PlayStation, Xbox, or similar gaming console"
+  },
+  {
+    "name": "Fan",
+    "slug": "fan",
+    "category": "climate",
+    "typical_watts": 50,
+    "description": "Portable or box fan"
+  },
+  {
+    "name": "Space Heater",
+    "slug": "space-heater",
+    "category": "climate",
+    "typical_watts": 1500,
+    "description": "Electric space heater"
+  },
+  {
+    "name": "Electric Blanket",
+    "slug": "electric-blanket",
+    "category": "climate",
+    "typical_watts": 200,
+    "description": "Heated electric blanket"
+  },
+  {
+    "name": "Hair Dryer",
+    "slug": "hair-dryer",
+    "category": "climate",
+    "typical_watts": 1500,
+    "description": "Standard hair dryer on high setting"
+  },
+  {
+    "name": "Wi-Fi Router",
+    "slug": "router",
+    "category": "entertainment",
+    "typical_watts": 15,
+    "description": "Home Wi-Fi router or mesh node"
+  },
+  {
+    "name": "Phone Charger (5W)",
+    "slug": "phone-charger",
+    "category": "phones",
+    "typical_watts": 5,
+    "description": "Basic 5W USB phone charger"
+  },
+  {
+    "name": "Drone Charger",
+    "slug": "drone-charger",
+    "category": "entertainment",
+    "typical_watts": 60,
+    "description": "Charging a standard consumer drone battery"
+  },
+  {
+    "name": "Drill",
+    "slug": "drill",
+    "category": "tools",
+    "typical_watts": 600,
+    "description": "Corded power drill"
+  },
+  {
+    "name": "Circular Saw",
+    "slug": "circular-saw",
+    "category": "tools",
+    "typical_watts": 1400,
+    "description": "Corded circular saw"
+  },
+  {
+    "name": "Air Pump",
+    "slug": "air-pump",
+    "category": "tools",
+    "typical_watts": 40,
+    "description": "Electric air pump for inflatables or tires"
+  }
+]

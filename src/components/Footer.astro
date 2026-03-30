@@ -1,0 +1,71 @@
+---
+// Footer.astro - Site footer with links and disclaimer
+---
+
+<footer class="bg-slate-800 text-gray-300 mt-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <!-- Main Footer Content -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+      <!-- Brand -->
+      <div>
+        <h3 class="text-white font-bold text-lg mb-2 font-jakarta">PowerStation.Guide</h3>
+        <p class="text-sm text-gray-400">
+          Your trusted source for portable power station reviews and recommendations.
+        </p>
+      </div>
+
+      <!-- Products -->
+      <div>
+        <h4 class="text-white font-semibold mb-4">Products</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="/reviews" class="hover:text-amber-400 transition-colors">All Reviews</a></li>
+          <li><a href="/reviews?type=budget" class="hover:text-amber-400 transition-colors">Budget Options</a></li>
+          <li><a href="/reviews?type=premium" class="hover:text-amber-400 transition-colors">Premium Models</a></li>
+          <li><a href="/compare" class="hover:text-amber-400 transition-colors">Compare Models</a></li>
+        </ul>
+      </div>
+
+      <!-- Resources -->
+      <div>
+        <h4 class="text-white font-semibold mb-4">Resources</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="/calculator" class="hover:text-amber-400 transition-colors">Power Calculator</a></li>
+          <li><a href="/use-cases" class="hover:text-amber-400 transition-colors">Use Cases</a></li>
+          <li><a href="/deals" class="hover:text-amber-400 transition-colors">Deals & Discounts</a></li>
+          <li><a href="/how-we-test" class="hover:text-amber-400 transition-colors">How We Test</a></li>
+        </ul>
+      </div>
+
+      <!-- Company -->
+      <div>
+        <h4 class="text-white font-semibold mb-4">Company</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="/about" class="hover:text-amber-400 transition-colors">About Us</a></li>
+          <li><a href="/contact" class="hover:text-amber-400 transition-colors">Contact</a></li>
+          <li><a href="/privacy" class="hover:text-amber-400 transition-colors">Privacy Policy</a></li>
+          <li><a href="/terms" class="hover:text-amber-400 transition-colors">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Affiliate Disclaimer -->
+    <div class="border-t border-slate-700 pt-8 mb-8">
+      <p class="text-xs text-gray-400 max-w-3xl">
+        <span class="font-semibold text-gray-300">Affiliate Disclosure:</span> PowerStation.Guide is a participant in the Amazon Associates Program and other affiliate marketing programs. When you click on product links and make a purchase, we may earn a commission at no additional cost to you. We only recommend products we believe in and have tested. Read our full disclosure policy for more information.
+      </p>
+    </div>
+
+    <!-- Copyright -->
+    <div class="border-t border-slate-700 pt-8">
+      <p class="text-sm text-gray-500 text-center">
+        &copy; 2024 PowerStation.Guide. All rights reserved.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .font-jakarta {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+</style>

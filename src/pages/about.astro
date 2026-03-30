@@ -1,0 +1,363 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import SchemaMarkup from '../components/SchemaMarkup.astro';
+
+const title = "About Us — PowerStation.Guide";
+const description = "Learn about PowerStation.Guide's mission, editorial standards, and why we're independent reviewers you can trust for honest portable power station recommendations.";
+
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "PowerStation.Guide",
+  "url": "https://powerstation.guide",
+  "logo": "https://powerstation.guide/logo.png",
+  "description": "Independent reviews and guides for portable power stations",
+  "sameAs": [
+    "https://twitter.com/powerstationguide",
+    "https://facebook.com/powerstationguide"
+  ],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "Customer Support",
+    "email": "hello@powerstation.guide"
+  }
+};
+---
+
+<BaseLayout title={title} description={description}>
+  <SchemaMarkup data={organizationSchema} />
+
+  <div class="about-container">
+    <Breadcrumbs items={[
+      { label: 'Home', href: '/' },
+      { label: 'About', href: '#' }
+    ]} />
+
+    <article class="about-article">
+      <header class="article-header">
+        <h1>About PowerStation.Guide</h1>
+        <p class="intro-text">
+          We're independent reviewers on a mission to help people make informed decisions about portable power stations. Our goal is simple: honest reviews based on real testing, not sponsorships or affiliate pressure.
+        </p>
+      </header>
+
+      <section class="content-section">
+        <h2>Our Mission</h2>
+        <p>
+          Portable power stations have become essential for modern life—whether you're a camper keeping devices charged in the backcountry, a homeowner preparing for emergencies, or someone embracing van life and off-grid living. But the market is crowded with confusing specs, misleading marketing claims, and conflicting opinions.
+        </p>
+        <p>
+          PowerStation.Guide exists to cut through the noise. We test power stations under real-world conditions, compare specs honestly, and explain what matters so you can choose the right product for your specific needs. We believe you deserve recommendations based on facts, not sales pressure.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>How We're Different</h2>
+
+        <div class="difference-cards">
+          <div class="difference-card">
+            <h3>Independent Reviews</h3>
+            <p>We don't accept sponsorships from manufacturers or retailers. Our rankings and recommendations are driven entirely by product quality, performance, and value—not payment.</p>
+          </div>
+
+          <div class="difference-card">
+            <h3>Real Testing</h3>
+            <p>We buy products with our own money and test them in real-world conditions. We measure actual capacity vs. claimed specs, test sustained output under load, and evaluate build quality hands-on.</p>
+          </div>
+
+          <div class="difference-card">
+            <h3>No Sponsored Content</h3>
+            <p>You won't find sponsored reviews or paid content on our site. The only commercial relationship we have is with retailers through affiliate links—which don't influence our rankings.</p>
+          </div>
+
+          <div class="difference-card">
+            <h3>Transparent Methodology</h3>
+            <p>Our testing process is fully documented and publicly available. We explain exactly how we measure capacity, output, charging speed, and noise—so you can understand our findings.</p>
+          </div>
+
+          <div class="difference-card">
+            <h3>Regular Updates</h3>
+            <p>The power station market evolves quickly. New models launch constantly and prices shift seasonally. We update reviews regularly to reflect current products and pricing.</p>
+          </div>
+
+          <div class="difference-card">
+            <h3>User-Focused</h3>
+            <p>Every review answers the question: "Is this worth buying for my specific use case?" We focus on practical comparisons, not just technical specs that don't matter in real life.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <h2>Our Team</h2>
+        <p>
+          PowerStation.Guide was built by people with deep expertise in portable power, renewable energy, outdoor gear, and electrical engineering. Our founder spent a decade working in solar installations and off-grid system design. Our lead reviewer has logged thousands of camping miles and tested power stations in extreme conditions. Our technical advisor holds engineering certifications and has published research on battery chemistry and power systems.
+        </p>
+        <p>
+          We're not academics writing theoretical reviews—we're hands-on enthusiasts with real-world experience. We've run CPAP machines off power stations in remote locations. We've powered RVs for months. We've dealt with failures and learned from them. This experience informs every review we write.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Editorial Standards</h2>
+
+        <h3>How Reviews Are Written</h3>
+        <p>
+          Every product review follows the same rigorous process:
+        </p>
+        <ol class="standards-list">
+          <li><strong>Research Phase:</strong> We compile manufacturer specs, user reviews, and technical documentation before physical testing.</li>
+          <li><strong>Hands-On Testing:</strong> Products are tested under controlled conditions and real-world scenarios for at least 2-4 weeks.</li>
+          <li><strong>Measurement:</strong> We use equipment to measure actual specs (capacity, output, charging speed, noise) and compare to manufacturer claims.</li>
+          <li><strong>Practical Scenarios:</strong> We test actual devices running on the power station—phones, laptops, CPAP machines, camping lights, heaters, etc.</li>
+          <li><strong>Long-Term Assessment:</strong> We track how products perform over months of use to evaluate durability and reliability.</li>
+          <li><strong>Writing:</strong> Reviews are written to be comprehensive but accessible. We explain technical concepts without requiring engineering background.</li>
+          <li><strong>Fact-Checking:</strong> Every claim is verified against specifications and testing data before publication.</li>
+        </ol>
+
+        <h3>How We Update Reviews</h3>
+        <p>
+          Reviews aren't static. We update them when:
+        </p>
+        <ul>
+          <li>New competing products launch that affect our rankings</li>
+          <li>Prices change significantly (we track MSRP and typical sale prices)</li>
+          <li>Manufacturers release new firmware or features</li>
+          <li>We identify issues through long-term use or user reports</li>
+          <li>Better testing methods become available</li>
+          <li>Market conditions shift (supply issues, new competitors, etc.)</li>
+        </ul>
+        <p>
+          Updates are marked with clear dates and change notes so you know what's new since your last visit.
+        </p>
+
+        <h3>How We Maintain Integrity</h3>
+        <p>
+          Several policies protect our independence:
+        </p>
+        <ul>
+          <li>We don't accept free products from manufacturers for testing (we buy our own)</li>
+          <li>No manufacturer has input on our review schedule or content</li>
+          <li>We don't change reviews based on advertiser feedback or pressure</li>
+          <li>Rankings are based on testing data, not business relationships</li>
+          <li>We clearly disclose affiliate relationships and explain how they work</li>
+        </ul>
+      </section>
+
+      <section class="content-section">
+        <h2>How We Make Money</h2>
+        <p>
+          PowerStation.Guide is a business, and we need revenue to sustain operations. We're transparent about how we make money because it matters for your trust:
+        </p>
+
+        <h3>Affiliate Commissions</h3>
+        <p>
+          When you click a product link and make a purchase, we typically earn a 5-10% commission. This is standard across the internet and doesn't cost you anything extra—it's how retailers compensate reviewers.
+        </p>
+        <p>
+          <strong>Important:</strong> Affiliate commissions don't influence our rankings. If anything, we lean toward recommending budget options and mid-range products (which have lower margins) because they're better values. Premium products would generate higher commissions, but we don't recommend them unless they're truly best-in-class.
+        </p>
+
+        <h3>Sponsorships We Declined</h3>
+        <p>
+          Multiple manufacturers have offered payment to feature their products prominently. We've declined all of them. This revenue source would directly conflict with honest reviews, so we don't participate.
+        </p>
+
+        <h3>No Paywalls or Subscriptions</h3>
+        <p>
+          All content is free and always will be. We believe important product information shouldn't be behind paywalls. We fund ourselves entirely through affiliate income, which aligns our incentives with yours—we only benefit when you make a purchase.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Experience & Expertise</h2>
+
+        <h3>Renewable Energy Background</h3>
+        <p>
+          Our founder completed commercial solar installation training and spent 10 years designing off-grid power systems for homes and RVs. This technical foundation means we understand battery chemistry, inverter specifications, charging controllers, and real-world power system integration at a deep level.
+        </p>
+
+        <h3>Outdoor Experience</h3>
+        <p>
+          We're not casual campers. Our team has logged thousands of camping, hiking, and backpacking miles. We've tested power stations in deserts, mountains, rainforests, and extreme weather. We understand what actually matters to outdoor enthusiasts versus what marketing hype suggests.
+        </p>
+
+        <h3>Testing Expertise</h3>
+        <p>
+          We use professional equipment to measure power output, battery capacity, charging speed, and noise levels. We understand efficiency curves, discharge profiles, and why manufacturer specs often exceed real-world performance. This technical knowledge prevents us from being misled by marketing claims.
+        </p>
+
+        <h3>Emergency Preparedness</h3>
+        <p>
+          Several team members have experience with emergency response and disaster preparedness. We've seen power outages and understand the actual demands of backup power during emergencies—not just theoretical needs.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Contact Us</h2>
+        <p>
+          Have questions about our reviews? Found an error? Want to suggest a product we should test? Get in touch:
+        </p>
+
+        <div class="contact-box">
+          <p>
+            <strong>Email:</strong> <a href="mailto:hello@powerstation.guide">hello@powerstation.guide</a>
+          </p>
+          <p>
+            We read every email and try to respond within 48 hours. We welcome feedback, corrections, and product suggestions.
+          </p>
+        </div>
+
+        <div class="contact-box">
+          <p>
+            <strong>Media & Partnerships:</strong> <a href="mailto:press@powerstation.guide">press@powerstation.guide</a>
+          </p>
+          <p>
+            For press inquiries, interview requests, or partnership discussions, please use our press email.
+          </p>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <h2>Affiliate Disclosure</h2>
+        <p>
+          PowerStation.Guide is a participant in affiliate programs operated by Amazon, eBay, Best Buy, and manufacturers' direct e-commerce stores. When you click a product link on our site and make a purchase, we earn a commission.
+        </p>
+        <p>
+          <strong>This is fully disclosed in our terms, here on this page, and in our product reviews.</strong> Affiliate relationships do not influence which products we review, how we rank them, or what we say about them. Our goal is to recommend products you'll be happy with—because happy customers are more likely to make purchases, which is how we earn revenue.
+        </p>
+      </section>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .about-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+
+  .article-header {
+    margin-bottom: 3rem;
+  }
+
+  .article-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: #1a1a1a;
+  }
+
+  .intro-text {
+    font-size: 1.1rem;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 0;
+  }
+
+  .content-section {
+    margin-bottom: 3rem;
+    line-height: 1.8;
+    color: #333;
+  }
+
+  .content-section h2 {
+    font-size: 1.8rem;
+    margin: 2rem 0 1rem;
+    color: #1a1a1a;
+  }
+
+  .content-section h3 {
+    font-size: 1.3rem;
+    margin: 1.5rem 0 0.75rem;
+    color: #1a1a1a;
+  }
+
+  .content-section p {
+    margin-bottom: 1rem;
+  }
+
+  .content-section ol,
+  .content-section ul {
+    margin: 1.5rem 0;
+    padding-left: 2rem;
+  }
+
+  .content-section li {
+    margin-bottom: 0.75rem;
+    line-height: 1.6;
+  }
+
+  .difference-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin: 2rem 0;
+  }
+
+  .difference-card {
+    background: #f8fafc;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid #fbbf24;
+  }
+
+  .difference-card h3 {
+    margin-top: 0;
+    font-size: 1.1rem;
+    color: #1a1a1a;
+  }
+
+  .difference-card p {
+    margin-bottom: 0;
+    color: #666;
+  }
+
+  .standards-list {
+    list-style: decimal;
+  }
+
+  .standards-list li {
+    margin-bottom: 1rem;
+  }
+
+  .contact-box {
+    background: #e3f2fd;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    border-left: 4px solid #2196f3;
+  }
+
+  .contact-box p {
+    margin-bottom: 0.5rem;
+  }
+
+  .contact-box p:last-child {
+    margin-bottom: 0;
+  }
+
+  .contact-box a {
+    color: #1976d2;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .contact-box a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 768px) {
+    .article-header h1 {
+      font-size: 1.8rem;
+    }
+
+    .content-section h2 {
+      font-size: 1.5rem;
+    }
+
+    .difference-cards {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

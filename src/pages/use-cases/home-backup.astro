@@ -1,0 +1,475 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import powerStations from '../../data/power-stations.json';
+
+const backupProducts = powerStations
+  .filter(p => p.best_for?.includes('backup') || p.capacity_wh >= 1000)
+  .slice(0, 6);
+
+const title = 'Best Portable Power Stations for Home Backup Power';
+const description = 'Guide to choosing portable power stations for power outage preparedness. Learn how much capacity you really need for 24-48 hour outages.';
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="use-case-container">
+    <Breadcrumbs items={[
+      { label: 'Home', href: '/' },
+      { label: 'Use Cases', href: '/use-cases' },
+      { label: 'Home Backup', href: '#' }
+    ]} />
+
+    <article class="use-case-article">
+      <header class="article-header">
+        <h1>{title}</h1>
+        <p class="intro-text">
+          Power outages are unpredictable and can last anywhere from hours to days. A portable power station provides critical backup for your most essential devices, keeping communication open and critical systems running when the grid fails. This guide helps you choose the right capacity for realistic home backup scenarios.
+        </p>
+      </header>
+
+      <section class="content-section">
+        <h2>Understanding Power Outage Scenarios</h2>
+        <p>
+          When the grid goes down, most people focus on a 24-48 hour window. This is realistic for most outage scenarios. Extended outages lasting a week or more require either multiple power stations, a home battery system with whole-home backup, or both. For this guide, we're focusing on what realistic portable power can accomplish: keeping critical systems running for 1-2 days while you wait for utility restoration.
+        </p>
+        <p>
+          The key is prioritization. You can't run your entire home on a portable power station, and trying to creates unrealistic expectations. Instead, you'll run essential circuits: lighting, refrigeration, communication, and medical devices. This is called "critical circuits" or "essential loads" planning.
+        </p>
+        <p>
+          Different outage scenarios demand different preparations. A summer heat wave outage has different needs than a winter ice storm. A daytime outage is easier to manage than a nighttime one. Understanding these variables helps you size appropriately.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Critical Devices & Real Power Consumption</h2>
+        <p>
+          Let's break down what actually needs power during a residential outage:
+        </p>
+
+        <div class="device-table">
+          <div class="device-item">
+            <div class="device-header">
+              <h4>Refrigerator/Freezer</h4>
+              <span class="power-draw">150-800W (compressor)</span>
+            </div>
+            <p>
+              Refrigerators are power-hungry because of the compressor motor. Most modern refrigerators draw 300-600W when the compressor runs. The compressor cycles on and off, so average draw is often 600-1000Wh per day. Modern Energy Star models use 1-2 kWh daily; older units can exceed 3 kWh daily. This is often your single largest load during an outage.
+            </p>
+          </div>
+
+          <div class="device-item">
+            <div class="device-header">
+              <h4>LED Lighting</h4>
+              <span class="power-draw">5-15W per fixture</span>
+            </div>
+            <p>
+              Replace incandescent bulbs (60W) with LEDs (8W) before an outage. A typical home needs lighting in 3-4 rooms for safety and functionality. At 10W per fixture and 8 hours of use, you'll consume 240-320Wh daily for lighting alone. This is manageable even on modest power stations.
+            </p>
+          </div>
+
+          <div class="device-item">
+            <div class="device-header">
+              <h4>Internet Router & Modem</h4>
+              <span class="power-draw">10-25W continuous</span>
+            </div>
+            <p>
+              Modern routers and cable modems consume 15-25W total. Running continuously for 24 hours uses 360-600Wh. This maintains your internet connection and allows phone charging via Wi-Fi calling. Many people prioritize this as a critical load.
+            </p>
+          </div>
+
+          <div class="device-item">
+            <div class="device-header">
+              <h4>Medical Devices</h4>
+              <span class="power-draw">5-100W depending on device</span>
+            </div>
+            <p>
+              CPAP machines (30-60W), oxygen concentrators (300-600W), and other life-critical devices are absolute priorities. If you have medical equipment, budget for full 24-48 hour operation even if nothing else runs. Oxygen concentrators are power-intensive and may require prioritizing the power station for their use only.
+            </p>
+          </div>
+
+          <div class="device-item">
+            <div class="device-header">
+              <h4>Phone Chargers</h4>
+              <span class="power-draw">5-20W charging</span>
+            </div>
+            <p>
+              A smartphone charger draws 5-20W while actively charging. Full phone charges consume 25-30Wh with losses included. For a household of 4-5 people charging phones once per day, budget 150-200Wh. Modern USB-C chargers are more efficient than older adapters.
+            </p>
+          </div>
+
+          <div class="device-item">
+            <div class="device-header">
+              <h4>Television</h4>
+              <span class="power-draw">50-150W during use</span>
+            </div>
+            <p>
+              Modern LED TVs use 30-100W. Older plasma or LCD screens can exceed 200W. Running 4 hours daily uses 120-600Wh. This is less critical than refrigeration or lighting but provides important news and information during extended outages.
+            </p>
+          </div>
+
+          <div class="device-item">
+            <div class="device-header">
+              <h4>Space Heater or Fan</h4>
+              <span class="power-draw">750-1500W (heater), 50-200W (fan)</span>
+            </div>
+            <p>
+              Portable heaters are extremely power-intensive. A 1500W heater draws that full wattage whenever active, making 2-hour operation equal 3000Wh of consumption. Fans are much more reasonable at 50-150W. Cold climate outages may demand heating; hot climate outages may demand fans.
+            </p>
+          </div>
+
+          <div class="device-item">
+            <div class="device-header">
+              <h4>Water Pump (Well Systems)</h4>
+              <span class="power-draw">500-1500W peak</span>
+            </div>
+            <p>
+              Rural properties with well systems need the pump running for water access. Pumps draw 500-1500W during operation. A single fill of a 40-gallon tank uses 2000-5000Wh. This makes them extremely power-station-intensive if you have one.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <h2>Calculating 24-Hour Backup Capacity</h2>
+        <p>
+          Real-world home backup capacity requirements vary dramatically based on what you prioritize. Let's look at realistic scenarios:
+        </p>
+
+        <h3>Essential-Only Scenario (Minimal Outage)</h3>
+        <p>
+          Priority: Lighting, phone charging, WiFi router, refrigerator on minimum
+        </p>
+        <ul>
+          <li>Refrigerator (minimal compressor cycles, 600Wh/day): 600Wh</li>
+          <li>LED lighting (4 rooms, 8 hours): 320Wh</li>
+          <li>WiFi router (24 hours): 480Wh</li>
+          <li>Phone charging (4 people): 200Wh</li>
+          <li>Miscellaneous: 200Wh</li>
+          <li><strong>Total 24-hour need: ~1,800Wh</strong></li>
+        </ul>
+        <p>
+          A 2000Wh power station handles this scenario with modest margin. This is realistic for summer outages where heating is unnecessary and your priority is keeping food cold and devices charged.
+        </p>
+
+        <h3>Comprehensive Scenario (Extended Outage)</h3>
+        <p>
+          Priority: Everything above, plus TV, more lighting, and medical device support
+        </p>
+        <ul>
+          <li>Refrigerator full power (1000Wh/day): 1000Wh</li>
+          <li>LED lighting (6 rooms, 12 hours): 720Wh</li>
+          <li>WiFi router (24 hours): 480Wh</li>
+          <li>Phone/tablet charging: 300Wh</li>
+          <li>Television (4 hours): 300Wh</li>
+          <li>CPAP machine (8 hours): 320Wh</li>
+          <li>Fan/cooling (4 hours): 400Wh</li>
+          <li><strong>Total 24-hour need: ~3,500Wh</strong></li>
+        </ul>
+        <p>
+          This scenario requires 3500-4000Wh for comfortable 24-hour coverage. Two or three smaller power stations, or one large 3-4kWh unit, would be necessary.
+        </p>
+
+        <h3>Winter Cold Scenario</h3>
+        <p>
+          This is brutal because heating is essential but power-intensive. Most people compromise:
+        </p>
+        <ul>
+          <li>Space heater (limited, 2 hours daily): 3000Wh</li>
+          <li>Refrigerator: 600Wh</li>
+          <li>Lighting (increased hours, 14 hours): 560Wh</li>
+          <li>WiFi and communication: 600Wh</li>
+          <li>Miscellaneous: 400Wh</li>
+          <li><strong>Total 24-hour need: ~5,160Wh</strong></li>
+        </ul>
+        <p>
+          Winter outages are extremely challenging. Many people prioritize keeping heating in one room (wear layers, use blankets) rather than trying to heat the whole home. This reduces capacity needs significantly, but requires lifestyle compromise.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Whole-Home vs. Essential-Circuits Approach</h2>
+        <p>
+          You have two strategies for home backup:
+        </p>
+
+        <h3>Essential-Circuits Approach (Portable Power Stations)</h3>
+        <p>
+          This is where portable power stations excel. You identify 3-4 critical circuits (lighting, refrigerator, WiFi, medical) and run only those. The rest of the home is unpowered, but you maintain the essentials. This requires:
+        </p>
+        <ul>
+          <li>Reallocating appliances to essential outlets during outages</li>
+          <li>Accepting that some rooms are dark and some appliances are off</li>
+          <li>Installing manual transfer switches (or manually unplugging non-essential devices)</li>
+          <li>Understanding which circuits in your home feed which appliances</li>
+        </ul>
+        <p>
+          Cost: $1,000-$5,000 for multiple power stations, depending on capacity. This is the practical approach for most people.
+        </p>
+
+        <h3>Whole-Home Backup Approach (Battery Systems)</h3>
+        <p>
+          Whole-home backup systems like Tesla Powerwall, Generac PWRcell, or similar require:
+        </p>
+        <ul>
+          <li>Permanent installation with electrician involvement</li>
+          <li>Automatic transfer switches that route power seamlessly</li>
+          <li>Large battery capacity (10-20kWh+) to handle normal loads</li>
+          <li>Integration with solar panels for extended outage resilience</li>
+          <li>Significantly higher upfront cost ($8,000-$15,000 installed)</li>
+        </ul>
+        <p>
+          This is ideal for those who can afford it and want seamless backup without behavior changes during outages. Portable power stations are more accessible for budget-conscious households.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Pairing Power Stations with Solar Panels</h2>
+        <p>
+          Extended outages lasting more than 1-2 days require solar panels to recharge your power station between days. This creates continuous resilience without requiring utilities:
+        </p>
+
+        <h3>Solar Sizing for Home Backup</h3>
+        <p>
+          In a home backup scenario, you'll use your power station daily and want to recharge it during the day:
+        </p>
+        <ul>
+          <li>If you use 2000Wh daily, you need panels generating 2000Wh+ per day</li>
+          <li>A 400W solar array in good sunlight generates approximately 2000Wh/day</li>
+          <li>This array size with 2000Wh of storage creates self-sustaining backup during moderate outages</li>
+        </ul>
+
+        <p>
+          Solar backup has limitations: bad weather reduces output, nighttime requires stored battery capacity, and seasonal variation affects generation. A 3000-5000Wh power station paired with 500-800W of solar provides reasonable 48-72 hour resilience in most climates.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Installation Tips for Home Backup</h2>
+
+        <h3>Placement</h3>
+        <p>
+          Place your power station where you can easily access it during an outage. A closet near your main electrical panel is ideal. Avoid outdoor placement unless you use a weatherproof enclosure; condensation and temperature swings degrade batteries. Keep it in a climate-controlled space if possible.
+        </p>
+
+        <h3>Cable Management</h3>
+        <p>
+          Pre-plan your power paths before an outage. Use heavy-duty extension cords for high-draw devices like refrigerators. Label everything clearly so even family members unfamiliar with the setup can operate it. Test your setup quarterly to ensure cables are in good condition.
+        </p>
+
+        <h3>Load Shedding During Outage</h3>
+        <p>
+          Identify which devices you'll disconnect during an outage. Electric stoves, water heaters, dryers, and air conditioning are non-essential during backup operation. Create a simple checklist (literally write it down) of what to unplug when the power goes out.
+        </p>
+
+        <h3>Recharge Schedule</h3>
+        <p>
+          If you're running low on battery, prioritize devices strategically. For example, run the refrigerator for 4 hours, LED lighting for 12 hours, WiFi and phones continuously. This extends your available backup window. Document realistic timing for different load scenarios.
+        </p>
+
+        <h3>Standby Test</h3>
+        <p>
+          Practice using your power station quarterly. Actually unplug your home from power (turn off the main breaker) and verify that your backup setup works. Identify problems before you're in a real emergency.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Realistic Expectations for Portable Power</h2>
+        <p>
+          Portable power stations are excellent for 24-48 hour backup, especially if you're willing to live minimally. They're not replacements for whole-home systems, but they're dramatically more affordable and actually get installed (unlike generators that many people procrastinate on).
+        </p>
+
+        <p>
+          A 3000-4000Wh power station with efficient LED lighting and load management handles a typical family's essential needs for a full day. Most residential outages are restored within 24 hours, so this actually covers the vast majority of real scenarios. Extended outages requiring 48+ hours of backup are less common but possible; solar panels bridge this gap.
+        </p>
+
+        <p>
+          The psychological benefit of having backup power is significant. You'll be calmer during an outage knowing you have lighting, communication, and refrigeration. Your family's comfort is maintained even if other conveniences aren't. This is worth the investment even if you never experience an outage.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Medical Device Considerations</h2>
+        <p>
+          If you have life-critical medical devices, your power station selection is non-negotiable:
+        </p>
+        <ul>
+          <li><strong>CPAP/BiPAP:</strong> Requires 24-48 hours of continuous power. Typical CPAP uses 30-60W; budget 720-1440Wh per day. A 2000Wh station covers 1.5-2.5 days of CPAP operation.</li>
+          <li><strong>Oxygen Concentrator:</strong> Medical oxygen concentrators are power-hungry (300-600W). They'll dominate your power budget. A 10kWh system is necessary for more than 12 hours of operation.</li>
+          <li><strong>Refrigerated Medications:</strong> Insulin and other refrigerated drugs need reliable cooling. Keep a small cooler with ice packs as backup, but your power station is the primary solution.</li>
+          <li><strong>Dialysis/Cardiac Equipment:</strong> Talk with your doctor and equipment provider about backup power needs. They often provide specific requirements.</li>
+        </ul>
+        <p>
+          Talk to your medical provider about your backup power plan. They can advise on critical operation hours and may have specific equipment recommendations.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Maintenance for Reliable Emergency Power</h2>
+        <ul>
+          <li><strong>Monthly Charge Cycle:</strong> Charge your power station fully every 30 days to maintain battery health. Batteries degrade faster if left uncharged for extended periods.</li>
+          <li><strong>Quarterly Discharge Test:</strong> Partially discharge (to 50%) and recharge to ensure the battery management system is functioning correctly.</li>
+          <li><strong>Temperature Control:</strong> Store in a temperature-stable location (50-80°F is ideal). Avoid attics, basements, and outdoor areas with temperature swings.</li>
+          <li><strong>Check Cables Regularly:</strong> Inspect power cables for damage, wear, or degradation quarterly. Replace any damaged cords immediately.</li>
+          <li><strong>Update Firmware:</strong> Some advanced power stations have software updates that improve efficiency or fix bugs. Check the manufacturer's website annually.</li>
+        </ul>
+      </section>
+
+      <section class="content-section cta-section">
+        <h2>Ready to Build Your Backup Power Plan?</h2>
+        <p>
+          Start with a realistic assessment of your essential loads, then select a power station that covers them comfortably. Use our <a href="/power-calculator">power calculator</a> to determine your exact requirements, then explore our product recommendations below.
+        </p>
+      </section>
+    </article>
+
+    {backupProducts.length > 0 && (
+      <section class="products-section">
+        <h2>Best Power Stations for Home Backup</h2>
+        <div class="product-grid">
+          {backupProducts.map(product => (
+            <ProductCard product={product} />
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  .use-case-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+
+  .article-header {
+    margin-bottom: 3rem;
+  }
+
+  .article-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: #1a1a1a;
+  }
+
+  .intro-text {
+    font-size: 1.1rem;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .content-section {
+    margin-bottom: 3rem;
+    line-height: 1.8;
+    color: #333;
+  }
+
+  .content-section h2 {
+    font-size: 1.8rem;
+    margin: 2rem 0 1rem;
+    color: #1a1a1a;
+  }
+
+  .content-section h3 {
+    font-size: 1.3rem;
+    margin: 1.5rem 0 0.75rem;
+    color: #1a1a1a;
+  }
+
+  .content-section p {
+    margin-bottom: 1rem;
+    text-align: justify;
+  }
+
+  .content-section ul {
+    margin: 1.5rem 0;
+    padding-left: 2rem;
+  }
+
+  .content-section li {
+    margin-bottom: 0.75rem;
+  }
+
+  .device-table {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+
+  .device-item {
+    background: #f9f9f9;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid #d32f2f;
+  }
+
+  .device-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+  }
+
+  .device-header h4 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: #1a1a1a;
+  }
+
+  .power-draw {
+    background: #ffebee;
+    color: #c62828;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .device-item p {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+
+  .cta-section {
+    background: #e3f2fd;
+    padding: 2rem;
+    border-radius: 8px;
+    text-align: center;
+  }
+
+  .products-section {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid #eee;
+  }
+
+  .products-section h2 {
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 2rem;
+  }
+
+  @media (max-width: 768px) {
+    .article-header h1 {
+      font-size: 1.8rem;
+    }
+
+    .content-section h2 {
+      font-size: 1.5rem;
+    }
+
+    .device-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+  }
+</style>

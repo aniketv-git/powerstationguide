@@ -1,0 +1,573 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import SchemaMarkup from '../components/SchemaMarkup.astro';
+
+const title = "How We Test — Our Review Methodology";
+const description = "Learn how PowerStation.Guide tests portable power stations. We measure actual capacity, output, charging speed, noise, and more under real-world conditions.";
+
+const howToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How We Test Portable Power Stations",
+  "description": "Our comprehensive testing methodology for evaluating power stations",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Capacity Testing",
+      "text": "We measure actual usable capacity by completely discharging the battery while measuring voltage and amperage"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Output Testing",
+      "text": "We test continuous and surge wattage output under various loads using precision equipment"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Charging Speed",
+      "text": "We measure both wall and solar charging speeds from empty to full capacity"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Noise Testing",
+      "text": "We measure fan noise at various loads using professional decibel meters"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Real-World Scenarios",
+      "text": "We test actual devices running on the power station to measure real-world performance"
+    }
+  ]
+};
+---
+
+<BaseLayout title={title} description={description}>
+  <SchemaMarkup data={howToSchema} />
+
+  <div class="testing-container">
+    <Breadcrumbs items={[
+      { label: 'Home', href: '/' },
+      { label: 'How We Test', href: '#' }
+    ]} />
+
+    <article class="testing-article">
+      <header class="article-header">
+        <h1>How We Test Portable Power Stations</h1>
+        <p class="intro-text">
+          Manufacturer specifications don't always match real-world performance. We test every power station using our comprehensive methodology to measure actual capacity, output, charging speed, and reliability. This page explains exactly how we evaluate products so you understand our findings.
+        </p>
+      </header>
+
+      <section class="content-section">
+        <h2>Our Testing Process</h2>
+        <p>
+          Every power station in our database goes through a rigorous 4-6 week testing process before we publish a review. We don't accept review units from manufacturers—we buy products with our own money to ensure complete independence.
+        </p>
+
+        <div class="process-timeline">
+          <div class="process-step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <h3>Pre-Purchase Research</h3>
+              <p>Before buying, we compile specifications, read user reviews, and identify what makes this product unique. We set testing parameters based on the product's market positioning.</p>
+            </div>
+          </div>
+
+          <div class="process-step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <h3>Capacity Measurement</h3>
+              <p>The unit is fully charged and then completely discharged while we continuously measure voltage and current. This gives us actual usable capacity versus manufacturer claims.</p>
+            </div>
+          </div>
+
+          <div class="process-step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <h3>Output Testing Under Load</h3>
+              <p>We test AC outlets with variable loads using precision power testing equipment. We measure both continuous output and surge capability to match real-world usage patterns.</p>
+            </div>
+          </div>
+
+          <div class="process-step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <h3>Charging Speed Evaluation</h3>
+              <p>We measure wall charging time from empty to full, then repeat with solar panels at various sun angles to understand real-world charging rates.</p>
+            </div>
+          </div>
+
+          <div class="process-step">
+            <div class="step-number">5</div>
+            <div class="step-content">
+              <h3>Real-World Device Testing</h3>
+              <p>We run actual devices (phones, laptops, CPAP machines, power tools) to measure real-world runtime and verify that specs translate to practical usage.</p>
+            </div>
+          </div>
+
+          <div class="process-step">
+            <div class="step-number">6</div>
+            <div class="step-content">
+              <h3>Long-Term Reliability Assessment</h3>
+              <p>The unit remains in our testing lab for months where we monitor battery health, firmware updates, and long-term performance under various conditions.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <h2>Capacity Testing</h2>
+        <p>
+          Manufacturer capacity ratings are often measured under ideal lab conditions that don't match real use. We measure actual usable capacity and compare it to manufacturer specifications.
+        </p>
+
+        <h3>How We Measure It</h3>
+        <ul>
+          <li>Fully charge the unit from completely empty</li>
+          <li>Connect a precision DC load and slowly discharge while measuring voltage and amperage continuously</li>
+          <li>Record the total watt-hours delivered from full charge to cutoff</li>
+          <li>Compare to manufacturer's stated capacity</li>
+          <li>Repeat measurement 3 times to ensure consistency</li>
+        </ul>
+
+        <h3>Why It Matters</h3>
+        <p>
+          Many power stations claim capacity that's measured at the battery pack level, before accounting for inverter losses. Some use peak capacity rather than usable capacity. A power station claiming 1000Wh might actually deliver only 950Wh to your devices. Over the course of using the product, this 5-10% loss compounds into real runtime reductions.
+        </p>
+
+        <h3>Real-World Impact</h3>
+        <p>
+          If a power station is rated 1000Wh but actually delivers 900Wh, that's roughly a 10% shorter runtime than claimed. For a unit you expect to run a CPAP machine (50W) for 16 hours, a 10% loss means 1.6 fewer hours of sleep support. These differences are practical and affect whether the product meets your needs.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Output Testing</h2>
+        <p>
+          Capacity is only half the story. A power station needs adequate power output to run your devices. We test continuous wattage and surge capacity to understand what devices the power station can actually handle.
+        </p>
+
+        <h3>Continuous Wattage Testing</h3>
+        <ul>
+          <li>Connect precision power load equipment to AC outlets</li>
+          <li>Gradually increase load while monitoring voltage and current</li>
+          <li>Identify the point where the inverter limits output or the unit shuts down</li>
+          <li>Record the sustained continuous watts at this limit</li>
+          <li>Compare to manufacturer's continuous rating</li>
+        </ul>
+
+        <h3>Surge Capacity Testing</h3>
+        <ul>
+          <li>Test high-surge devices (compressors, power tools) that briefly exceed continuous ratings</li>
+          <li>Measure whether the unit can handle startup surges without shutting down</li>
+          <li>Evaluate how the unit behaves under sustained 80-90% of maximum capacity</li>
+        </ul>
+
+        <h3>Why It Matters</h3>
+        <p>
+          Some devices require more power to start than to run. A hair dryer might draw 1800W to turn on but only 1500W to run. Some power stations can handle this surge; others shut down. We test both continuous output (what the unit can sustain indefinitely) and surge capacity (brief peak output) to ensure the unit can handle your actual devices.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Charging Speed</h2>
+        <p>
+          How fast a power station recharges determines how practical it is for your use case. A unit that takes 12 hours to charge is impractical for camping trips; one that charges in 1-2 hours is much more useful.
+        </p>
+
+        <h3>Wall Charging Testing</h3>
+        <ul>
+          <li>Fully discharge the unit to 0%</li>
+          <li>Connect the included wall charger and measure time to reach 100% capacity</li>
+          <li>Record charging speed from empty to full</li>
+          <li>Note any charging behavior (e.g., slower charging below 20% or above 80%)</li>
+          <li>Repeat 3 times to ensure consistency</li>
+        </ul>
+
+        <h3>Solar Charging Testing</h3>
+        <ul>
+          <li>Test with various solar panel wattages (100W, 200W, 400W)</li>
+          <li>Measure charging speed under ideal sun (direct perpendicular angle at solar noon)</li>
+          <li>Test charging under 45-degree angles and cloudy conditions to reflect real-world use</li>
+          <li>Evaluate MPPT controller efficiency</li>
+          <li>Document charging behavior and any limitations</li>
+        </ul>
+
+        <h3>Why It Matters</h3>
+        <p>
+          A power station with 1-hour charging can be recharged between camping days. One requiring 8-12 hours needs overnight charging or isn't practical for frequent use. For off-grid users, solar charging speed determines whether the unit can sustain continuous use or requires external power input.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Noise Testing</h2>
+        <p>
+          The cooling fan is a critical but often-overlooked factor. Some power stations are silent; others sound like jet engines under load. We measure noise at various power levels to understand real-world conditions.
+        </p>
+
+        <h3>Noise Measurement Procedure</h3>
+        <ul>
+          <li>Use a calibrated decibel meter positioned 3 feet from the unit</li>
+          <li>Record idle noise (fan off or minimum speed)</li>
+          <li>Measure noise at 25%, 50%, 75%, and 100% of maximum sustained load</li>
+          <li>Test both AC outlet and DC output operation</li>
+          <li>Evaluate fan cycling and ramp-up behavior</li>
+        </ul>
+
+        <h3>Real-World Noise Context</h3>
+        <p>
+          Understanding decibels helps. 60dB is normal conversation volume. 70dB is a vacuum cleaner. 80dB is a blender or power drill. We document noise levels so you know whether a power station is suitable for quiet camping, RV interiors, or professional settings where noise matters.
+        </p>
+
+        <h3>Why It Matters</h3>
+        <p>
+          A power station that's silent while idle but screams at 10% load creates a terrible camping experience. We test across the full range so you know what to expect. Some users prioritize quiet operation (RV dwellers, light sleepers) while others care less. Our testing data lets you choose accordingly.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Build Quality Assessment</h2>
+        <p>
+          Beyond specs, we evaluate how the power station is actually built. This determines durability and user experience.
+        </p>
+
+        <h3>What We Evaluate</h3>
+        <ul>
+          <li><strong>Housing Material:</strong> Plastic composition, durability, impact resistance</li>
+          <li><strong>Port Quality:</strong> Plug fit, connector durability, weatherproofing</li>
+          <li><strong>Display & Controls:</strong> Readability, responsiveness, information provided</li>
+          <li><strong>Handles & Portability:</strong> Comfort, weight distribution, carrying practicality</li>
+          <li><strong>Thermal Management:</strong> How the unit manages heat, fan noise, fan placement</li>
+          <li><strong>Connectivity:</strong> App functionality, Bluetooth range, WiFi reliability</li>
+          <li><strong>Overall Feel:</strong> Premium vs. budget feel, user experience</li>
+        </ul>
+
+        <h3>Why It Matters</h3>
+        <p>
+          Two power stations with identical specs can have very different user experiences. One with poor port quality might have loose connections. One with a terrible display might be frustrating to operate. One with a badly positioned fan might obstruct the back when wall-mounted. We evaluate these practical factors that affect daily use.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Real-World Scenarios</h2>
+        <p>
+          Specs tell part of the story, but real-world usage is what matters. We run actual devices to understand practical performance.
+        </p>
+
+        <h3>Typical Test Scenarios</h3>
+        <ul>
+          <li><strong>Smartphone Charging:</strong> How many full charges does the unit provide? How long between recharges?</li>
+          <li><strong>Laptop Runtime:</strong> Run a 60W laptop until the power station depletes. Does it match theoretical calculations?</li>
+          <li><strong>CPAP Machine:</strong> Run a 50W CPAP for 8 hours. Does it have enough capacity for a full night's sleep?</li>
+          <li><strong>LED Camping Light:</strong> Run lights for 8-10 hours and measure actual runtime vs. estimated</li>
+          <li><strong>Space Heater:</strong> Run a portable heater and measure how long before depletion</li>
+          <li><strong>Power Tools:</strong> Test with drills and impact drivers to verify surge capacity</li>
+        </ul>
+
+        <h3>Why It Matters</h3>
+        <p>
+          Theoretical calculations don't always match real-world performance. An inverter might be slightly inefficient. A device might draw more power than its nameplate rating. Environmental temperature affects battery efficiency. By testing with actual devices, we identify gaps between specs and reality.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Portability Assessment</h2>
+        <p>
+          A lightweight 500Wh power station is pointless if it's awkward to carry. We evaluate practical portability.
+        </p>
+
+        <h3>Weight & Dimensions</h3>
+        <ul>
+          <li>Measure exact weight and dimensions</li>
+          <li>Calculate volume-to-weight ratio for backpacking efficiency</li>
+          <li>Compare portability to similar-capacity competitors</li>
+        </ul>
+
+        <h3>Handle Design</h3>
+        <ul>
+          <li>Evaluate handle comfort for extended carrying</li>
+          <li>Test handle durability and construction</li>
+          <li>Assess whether handles accommodate grip variations (small hands, large hands, gloved)</li>
+        </ul>
+
+        <h3>Form Factor</h3>
+        <ul>
+          <li>Does it fit in backpacks or vehicle cargo areas?</li>
+          <li>Is the shape practical for carrying or awkward?</li>
+          <li>Can it be mounted or positioned on vehicles?</li>
+        </ul>
+
+        <h3>Why It Matters</h3>
+        <p>
+          A light power station that's awkwardly shaped or has uncomfortable handles is still impractical. We test real portability so you know whether the unit will actually be convenient to carry on your intended trips.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Value Scoring</h2>
+        <p>
+          Value isn't just about price—it's about what you get for your money. We calculate value metrics to compare across different price points.
+        </p>
+
+        <h3>Price Per Watt-Hour</h3>
+        <ul>
+          <li>Calculate: Price ÷ Actual Capacity</li>
+          <li>Lower = better value at given capacity level</li>
+          <li>Helps compare vastly different sizes fairly</li>
+        </ul>
+
+        <h3>Features Per Dollar</h3>
+        <ul>
+          <li>Evaluate included ports and connections</li>
+          <li>Consider expansion capabilities</li>
+          <li>Factor in warranty and customer support</li>
+          <li>Compare build quality and expected lifespan</li>
+        </ul>
+
+        <h3>Real-World Value Assessment</h3>
+        <ul>
+          <li>Does the unit deliver on its intended use case?</li>
+          <li>Are there hidden limitations that reduce usefulness?</li>
+          <li>How does it compare to alternatives?</li>
+          <li>Will it require purchases (batteries, panels, controllers) to be useful?</li>
+        </ul>
+
+        <h3>Why It Matters</h3>
+        <p>
+          The cheapest power station might require expensive expansion batteries to be useful. The most expensive might have features you'll never use. We evaluate true value—what you actually get for your money in real-world use.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Our Rating System</h2>
+        <p>
+          We rate power stations on a 5-point scale representing overall quality, performance, and value:
+        </p>
+
+        <div class="rating-scale">
+          <div class="rating-item">
+            <div class="rating-number">5 Stars</div>
+            <p><strong>Exceptional</strong> — Top-tier product that excels in its category. Reliable, well-built, delivers on promises. Highly recommended with few caveats.</p>
+          </div>
+
+          <div class="rating-item">
+            <div class="rating-number">4 Stars</div>
+            <p><strong>Excellent</strong> — Strong performer with minor limitations. Good value, dependable, suitable for most users. Recommended with minor caveats.</p>
+          </div>
+
+          <div class="rating-item">
+            <div class="rating-number">3 Stars</div>
+            <p><strong>Good</strong> — Solid performer that works well for its intended use. May have trade-offs or be specialized for certain use cases. Recommended for specific scenarios.</p>
+          </div>
+
+          <div class="rating-item">
+            <div class="rating-number">2 Stars</div>
+            <p><strong>Fair</strong> — Has significant limitations or performs adequately but not impressively. Better alternatives usually exist at the same price.</p>
+          </div>
+
+          <div class="rating-item">
+            <div class="rating-number">1 Star</div>
+            <p><strong>Poor</strong> — Significant performance or reliability issues. Not recommended unless you have very specific requirements that no other product meets.</p>
+          </div>
+        </div>
+
+        <p>
+          Ratings also consider value. A budget product that delivers on its promises might earn 4 stars. A premium product with equivalent performance might earn 3.5 stars because the value is worse.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>How Often We Update</h2>
+        <p>
+          The power station market evolves constantly. We're committed to keeping our reviews current:
+        </p>
+
+        <h3>Regular Updates</h3>
+        <ul>
+          <li><strong>Monthly:</strong> Pricing updates, seasonal sales information, new product announcements</li>
+          <li><strong>Quarterly:</strong> Availability reviews, new competitor analysis, feature comparisons</li>
+          <li><strong>As Needed:</strong> New model testing, recall information, significant firmware updates</li>
+        </ul>
+
+        <h3>Update Transparency</h3>
+        <p>
+          Every update is dated and documented so you know what's changed since your last visit. We don't silently modify reviews—all significant changes are noted with version dates.
+        </p>
+
+        <h3>Commitment to Freshness</h3>
+        <p>
+          We archive old reviews rather than deleting them so you can see how our opinions have evolved. If a new product launches and becomes the clear winner in a category, we'll update our top recommendation—even if it means changing a recommendation you've already read.
+        </p>
+      </section>
+
+      <section class="content-section cta-section">
+        <h2>Questions About Our Testing?</h2>
+        <p>
+          Our methodology is designed to be transparent and reproducible. If you have questions about how we tested a specific product or want to understand our methodology in more depth, please reach out at <a href="mailto:hello@powerstation.guide">hello@powerstation.guide</a>.
+        </p>
+        <p>
+          We believe informed decisions start with understanding how products are evaluated. Our transparent testing gives you confidence that our recommendations are based on real data, not marketing claims.
+        </p>
+      </section>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .testing-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+
+  .article-header {
+    margin-bottom: 3rem;
+  }
+
+  .article-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: #1a1a1a;
+  }
+
+  .intro-text {
+    font-size: 1.1rem;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 0;
+  }
+
+  .content-section {
+    margin-bottom: 3rem;
+    line-height: 1.8;
+    color: #333;
+  }
+
+  .content-section h2 {
+    font-size: 1.8rem;
+    margin: 2rem 0 1rem;
+    color: #1a1a1a;
+  }
+
+  .content-section h3 {
+    font-size: 1.3rem;
+    margin: 1.5rem 0 0.75rem;
+    color: #1a1a1a;
+  }
+
+  .content-section p {
+    margin-bottom: 1rem;
+  }
+
+  .content-section ul,
+  .content-section ol {
+    margin: 1.5rem 0;
+    padding-left: 2rem;
+  }
+
+  .content-section li {
+    margin-bottom: 0.75rem;
+    line-height: 1.6;
+  }
+
+  .process-timeline {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin: 2rem 0;
+  }
+
+  .process-step {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2rem;
+    align-items: flex-start;
+  }
+
+  .step-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    background: #fbbf24;
+    color: white;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+
+  .step-content h3 {
+    margin-top: 0;
+  }
+
+  .step-content p {
+    color: #666;
+    margin-bottom: 0;
+  }
+
+  .rating-scale {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+
+  .rating-item {
+    background: #f8fafc;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid #fbbf24;
+  }
+
+  .rating-number {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #1a1a1a;
+    margin-bottom: 0.5rem;
+  }
+
+  .rating-item p {
+    margin-bottom: 0;
+    color: #666;
+  }
+
+  .cta-section {
+    background: #e3f2fd;
+    padding: 2rem;
+    border-radius: 8px;
+    text-align: center;
+  }
+
+  .cta-section a {
+    color: #1976d2;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .cta-section a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 768px) {
+    .article-header h1 {
+      font-size: 1.8rem;
+    }
+
+    .content-section h2 {
+      font-size: 1.5rem;
+    }
+
+    .process-step {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .step-number {
+      width: 40px;
+      height: 40px;
+      font-size: 1rem;
+    }
+  }
+</style>

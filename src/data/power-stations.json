@@ -1,0 +1,470 @@
+[
+  {
+    "id": 1,
+    "name": "Jackery Explorer 300 Plus",
+    "slug": "jackery-explorer-300-plus",
+    "brand": "Jackery",
+    "capacity_wh": 288,
+    "output_watts": 300,
+    "surge_watts": 600,
+    "weight_lbs": 7.3,
+    "ports": {
+      "usb_a": 2,
+      "usb_c": 1,
+      "ac_outlets": 1,
+      "dc": 1
+    },
+    "charge_time_wall": "1.5 hours",
+    "charge_time_solar": "3.5 hours",
+    "price": 299,
+    "rating": 4.6,
+    "pros": [
+      "Ultra-lightweight and portable",
+      "Fast charging with wall adapter",
+      "Great for day trips and camping"
+    ],
+    "cons": [
+      "Limited capacity for extended use",
+      "Single AC outlet"
+    ],
+    "best_for": [
+      "camping",
+      "hiking",
+      "travel",
+      "ultraportable"
+    ],
+    "affiliate_url": "/go/jackery-explorer-300-plus",
+    "description": "The Jackery Explorer 300 Plus is an ultra-portable power station perfect for weekend camping trips and outdoor adventures. With 288Wh of capacity and a single AC outlet, it provides reliable backup power without the weight. Its fast charging and compact design make it ideal for anyone prioritizing portability.",
+    "badge": "Best for Ultraportable",
+    "image": "https://placehold.co/600x400/1e293b/fbbf24?text=Jackery+Explorer+300+Plus"
+  },
+  {
+    "id": 2,
+    "name": "Jackery Explorer 1000 Plus",
+    "slug": "jackery-explorer-1000-plus",
+    "brand": "Jackery",
+    "capacity_wh": 1264,
+    "output_watts": 2000,
+    "surge_watts": 3500,
+    "weight_lbs": 24.2,
+    "ports": {
+      "usb_a": 2,
+      "usb_c": 2,
+      "ac_outlets": 3,
+      "dc": 1
+    },
+    "charge_time_wall": "1 hour",
+    "charge_time_solar": "6 hours",
+    "price": 1299,
+    "rating": 4.7,
+    "pros": [
+      "Exceptional fast charging at 1400W",
+      "Multiple high-powered AC outlets",
+      "Great expansion capacity"
+    ],
+    "cons": [
+      "Heavier than compact models",
+      "Higher price point"
+    ],
+    "best_for": [
+      "home backup",
+      "camping",
+      "off-grid living",
+      "power outages"
+    ],
+    "affiliate_url": "/go/jackery-explorer-1000-plus",
+    "description": "The Jackery Explorer 1000 Plus combines impressive capacity with incredibly fast charging capabilities. Its 1264Wh battery can power most household appliances, and the three AC outlets mean you can charge multiple devices simultaneously. Perfect for both emergency home backup and extended camping trips.",
+    "badge": "Best Fast Charging",
+    "image": "https://placehold.co/600x400/1e293b/fbbf24?text=Jackery+Explorer+1000+Plus"
+  },
+  {
+    "id": 3,
+    "name": "EcoFlow DELTA 2 Max",
+    "slug": "ecoflow-delta-2-max",
+    "brand": "EcoFlow",
+    "capacity_wh": 2048,
+    "output_watts": 2400,
+    "surge_watts": 4200,
+    "weight_lbs": 62.8,
+    "ports": {
+      "usb_a": 2,
+      "usb_c": 2,
+      "ac_outlets": 3,
+      "dc": 1
+    },
+    "charge_time_wall": "1.5 hours",
+    "charge_time_solar": "7 hours",
+    "price": 1699,
+    "rating": 4.8,
+    "pros": [
+      "Flagship performance and reliability",
+      "Excellent app integration",
+      "Expandable to 3072Wh"
+    ],
+    "cons": [
+      "Premium pricing",
+      "Heavier than smaller models"
+    ],
+    "best_for": [
+      "home backup",
+      "off-grid living",
+      "large camping groups",
+      "RV travel"
+    ],
+    "affiliate_url": "/go/ecoflow-delta-2-max",
+    "description": "The EcoFlow DELTA 2 Max is our top recommendation for comprehensive power needs. With 2048Wh capacity and 2400W continuous output, it handles multiple simultaneous loads with ease. The intuitive mobile app and expandable capacity make it a future-proof investment for serious users.",
+    "badge": "Best Overall",
+    "image": "https://placehold.co/600x400/1e293b/fbbf24?text=EcoFlow+DELTA+2+Max"
+  },
+  {
+    "id": 4,
+    "name": "EcoFlow RIVER 2",
+    "slug": "ecoflow-river-2",
+    "brand": "EcoFlow",
+    "capacity_wh": 256,
+    "output_watts": 300,
+    "surge_watts": 500,
+    "weight_lbs": 5.6,
+    "ports": {
+      "usb_a": 2,
+      "usb_c": 1,
+      "ac_outlets": 1,
+      "dc": 1
+    },
+    "charge_time_wall": "1 hour",
+    "charge_time_solar": "3 hours",
+    "price": 249,
+    "rating": 4.5,
+    "pros": [
+      "Lightest in its capacity class",
+      "Rapid 1-hour full charge",
+      "Excellent for mobile use"
+    ],
+    "cons": [
+      "Limited sustained power",
+      "Small screen display"
+    ],
+    "best_for": [
+      "camping",
+      "travel",
+      "hiking",
+      "smartphone charging"
+    ],
+    "affiliate_url": "/go/ecoflow-river-2",
+    "description": "The EcoFlow RIVER 2 delivers ultrafast charging and minimal weight in a stylish design. At just 5.6 lbs, it's perfect for backpackers and travelers who need quick phone and laptop charges. The 256Wh capacity covers essentials without compromise.",
+    "badge": "Best Budget Ultraportable",
+    "image": "https://placehold.co/600x400/1e293b/fbbf24?text=EcoFlow+RIVER+2"
+  },
+  {
+    "id": 5,
+    "name": "EcoFlow RIVER 2 Pro",
+    "slug": "ecoflow-river-2-pro",
+    "brand": "EcoFlow",
+    "capacity_wh": 768,
+    "output_watts": 800,
+    "surge_watts": 1600,
+    "weight_lbs": 18.7,
+    "ports": {
+      "usb_a": 2,
+      "usb_c": 2,
+      "ac_outlets": 2,
+      "dc": 1
+    },
+    "charge_time_wall": "1.5 hours",
+    "charge_time_solar": "4 hours",
+    "price": 499,
+    "rating": 4.6,
+    "pros": [
+      "Excellent capacity-to-price ratio",
+      "Fast charging capabilities",
+      "Dual AC outlets"
+    ],
+    "cons": [
+      "Not expandable",
+      "Medium weight"
+    ],
+    "best_for": [
+      "camping",
+      "weekend trips",
+      "home backup",
+      "mid-range users"
+    ],
+    "affiliate_url": "/go/ecoflow-river-2-pro",
+    "description": "The EcoFlow RIVER 2 Pro strikes the perfect balance between capacity and portability. Its 768Wh battery powers most camping appliances and small household devices. With two AC outlets and rapid charging, it's ideal for weekend adventurers and occasional home backup.",
+    "badge": "Best Mid-Range",
+    "image": "https://placehold.co/600x400/1e293b/fbbf24?text=EcoFlow+RIVER+2+Pro"
+  },
+  {
+    "id": 6,
+    "name": "Bluetti AC200MAX",
+    "slug": "bluetti-ac200max",
+    "brand": "Bluetti",
+    "capacity_wh": 2048,
+    "output_watts": 2200,
+    "surge_watts": 4800,
+    "weight_lbs": 62.1,
+    "ports": {
+      "usb_a": 4,
+      "usb_c": 2,
+      "ac_outlets": 4,
+      "dc": 2
+    },
+    "charge_time_wall": "2 hours",
+    "charge_time_solar": "8 hours",
+    "price": 1599,
+    "rating": 4.7,
+    "pros": [
+      "Most AC outlets available",
+      "Highly expandable system",
+      "Exceptional durability"
+    ],
+    "cons": [
+      "Longer charging times",
+      "Complex expansion process"
+    ],
+    "best_for": [
+      "home backup",
+      "off-grid living",
+      "expandable systems",
+      "powering whole home"
+    ],
+    "affiliate_url": "/go/bluetti-ac200max",
+    "description": "The Bluetti AC200MAX prioritizes expandability and simultaneous charging. With four AC outlets and extensive USB ports, it's built for powering entire households. The modular battery expansion system lets you grow capacity as your needs evolve.",
+    "badge": "Best Expandable",
+    "image": "https://placehold.co/600x400/1e293b/fbbf24?text=Bluetti+AC200MAX"
+  },
+  {
+    "id": 7,
+    "name": "Bluetti EB3A",
+    "slug": "bluetti-eb3a",
+    "brand": "Bluetti",
+    "capacity_wh": 268,
+    "output_watts": 600,
+    "surge_watts": 1200,
+    "weight_lbs": 6.1,
+    "ports": {
+      "usb_a": 2,
+      "usb_c": 1,
+      "ac_outlets": 2,
+      "dc": 1
+    },
+    "charge_time_wall": "1.5 hours",
+    "charge_time_solar": "3 hours",
+    "price": 249,
+    "rating": 4.4,
+    "pros": [
+      "Best watt-per-dollar value",
+      "Dual AC outlets at budget price",
+      "Compact and reliable"
+    ],
+    "cons": [
+      "Limited runtime",
+      "Small capacity"
+    ],
+    "best_for": [
+      "camping",
+      "RVing",
+      "small appliances",
+      "budget conscious"
+    ],
+    "affiliate_url": "/go/bluetti-eb3a",
+    "description": "The Bluetti EB3A offers surprising power for its size and price. Despite its compact 268Wh capacity, it features 600W continuous output and two AC outlets. Perfect for budget-conscious campers seeking dual outlet functionality without breaking the bank.",
+    "badge": "Best Budget Value",
+    "image": "https://placehold.co/600x400/1e293b/fbbf24?text=Bluetti+EB3A"
+  },
+  {
+    "id": 8,
+    "name": "Anker SOLIX C1000",
+    "slug": "anker-solix-c1000",
+    "brand": "Anker",
+    "capacity_wh": 1056,
+    "output_watts": 1800,
+    "surge_watts": 3000,
+    "weight_lbs": 26.5,
+    "ports": {
+      "usb_a": 2,
+      "usb_c": 2,
+      "ac_outlets": 3,
+      "dc": 1
+    },
+    "charge_time_wall": "1.5 hours",
+    "charge_time_solar": "5 hours",
+    "price": 999,
+    "rating": 4.5,
+    "pros": [
+      "Excellent value for capacity",
+      "Fast 1.5-hour charging",
+      "Strong surge capacity"
+    ],
+    "cons": [
+      "Newer brand with less reviews",
+      "Medium weight"
+    ],
+    "best_for": [
+      "home backup",
+      "camping",
+      "road trips",
+      "value seekers"
+    ],
+    "affiliate_url": "/go/anker-solix-c1000",
+    "description": "The Anker SOLIX C1000 delivers impressive capacity and power at an excellent price point. With 1056Wh and 1800W output, it handles most household devices and camping needs. Anker's reliability ensures dependable performance when you need it most.",
+    "badge": "Best Value Mid-Tier",
+    "image": "https://placehold.co/600x400/1e293b/fbbf24?text=Anker+SOLIX+C1000"
+  },
+  {
+    "id": 9,
+    "name": "Anker SOLIX F2000",
+    "slug": "anker-solix-f2000",
+    "brand": "Anker",
+    "capacity_wh": 2048,
+    "output_watts": 2400,
+    "surge_watts": 4800,
+    "weight_lbs": 63.9,
+    "ports": {
+      "usb_a": 4,
+      "usb_c": 2,
+      "ac_outlets": 4,
+      "dc": 2
+    },
+    "charge_time_wall": "2 hours",
+    "charge_time_solar": "8 hours",
+    "price": 1499,
+    "rating": 4.6,
+    "pros": [
+      "Premium features at competitive price",
+      "Four AC outlets standard",
+      "Comprehensive port selection"
+    ],
+    "cons": [
+      "Heavier than competitors",
+      "Longer solar charging"
+    ],
+    "best_for": [
+      "home backup",
+      "off-grid living",
+      "large families",
+      "whole-home power"
+    ],
+    "affiliate_url": "https://www.amazon.com/dp/B0CX5DN1TD?tag=powerstationguide-20",
+    "description": "The Anker SOLIX F2000 brings premium capabilities at a more accessible price than many competitors. With 2048Wh and four AC outlets, it's built for whole-home backup. Anker's technological innovation ensures cutting-edge performance and reliability.",
+    "badge": "Best Premium Value",
+    "image": "https://placehold.co/600x400/1e293b/fbbf24?text=Anker+SOLIX+F2000"
+  },
+  {
+    "id": 10,
+    "name": "Goal Zero Yeti 500X",
+    "slug": "goal-zero-yeti-500x",
+    "brand": "Goal Zero",
+    "capacity_wh": 505,
+    "output_watts": 300,
+    "surge_watts": 600,
+    "weight_lbs": 13.4,
+    "ports": {
+      "usb_a": 2,
+      "usb_c": 1,
+      "ac_outlets": 2,
+      "dc": 2
+    },
+    "charge_time_wall": "2 hours",
+    "charge_time_solar": "5 hours",
+    "price": 449,
+    "rating": 4.5,
+    "pros": [
+      "Rugged military-grade construction",
+      "Excellent solar integration",
+      "Proven reliability"
+    ],
+    "cons": [
+      "Limited power output",
+      "Slower charging times"
+    ],
+    "best_for": [
+      "camping",
+      "off-grid",
+      "hiking",
+      "rugged outdoor use"
+    ],
+    "affiliate_url": "/go/goal-zero-yeti-500x",
+    "description": "The Goal Zero Yeti 500X is built tough for outdoor enthusiasts who demand durability. Its 505Wh capacity and rugged construction make it ideal for remote camping and off-grid adventures. Goal Zero's legendary reliability has earned trust across decades of outdoor use.",
+    "badge": "Best Rugged",
+    "image": "https://placehold.co/600x400/1e293b/fbbf24?text=Goal+Zero+Yeti+500X"
+  },
+  {
+    "id": 11,
+    "name": "Goal Zero Yeti 1500X",
+    "slug": "goal-zero-yeti-1500x",
+    "brand": "Goal Zero",
+    "capacity_wh": 1516,
+    "output_watts": 2000,
+    "surge_watts": 3500,
+    "weight_lbs": 47.4,
+    "ports": {
+      "usb_a": 3,
+      "usb_c": 1,
+      "ac_outlets": 3,
+      "dc": 2
+    },
+    "charge_time_wall": "2.5 hours",
+    "charge_time_solar": "10 hours",
+    "price": 1999,
+    "rating": 4.7,
+    "pros": [
+      "Premium build quality",
+      "Trusted brand legacy",
+      "Three AC outlets"
+    ],
+    "cons": [
+      "Premium pricing",
+      "Heavier weight"
+    ],
+    "best_for": [
+      "home backup",
+      "off-grid living",
+      "premium users",
+      "extended camping"
+    ],
+    "affiliate_url": "/go/goal-zero-yeti-1500x",
+    "description": "The Goal Zero Yeti 1500X represents the pinnacle of rugged reliability. With 1516Wh capacity and premium construction, it's the choice of serious adventurers and off-grid enthusiasts. Goal Zero's decades-long reputation backs every unit.",
+    "badge": "Premium Rugged Choice",
+    "image": "https://placehold.co/600x400/1e293b/fbbf24?text=Goal+Zero+Yeti+1500X"
+  },
+  {
+    "id": 12,
+    "name": "VTOMAN Jump 1800",
+    "slug": "vtoman-jump-1800",
+    "brand": "VTOMAN",
+    "capacity_wh": 1548,
+    "output_watts": 1800,
+    "surge_watts": 3600,
+    "weight_lbs": 39.7,
+    "ports": {
+      "usb_a": 3,
+      "usb_c": 2,
+      "ac_outlets": 3,
+      "dc": 2
+    },
+    "charge_time_wall": "1.5 hours",
+    "charge_time_solar": "6 hours",
+    "price": 999,
+    "rating": 4.6,
+    "pros": [
+      "Integrated car jump start function",
+      "Fast wall charging",
+      "Great all-around versatility"
+    ],
+    "cons": [
+      "Jump start rarely needed by users",
+      "Moderate weight for capacity"
+    ],
+    "best_for": [
+      "camping",
+      "RV travel",
+      "road trips",
+      "emergency preparedness"
+    ],
+    "affiliate_url": "https://www.amazon.com/dp/B0BX4YQM4L?tag=powerstationguide-20",
+    "description": "The VTOMAN Jump 1800 uniquely combines power station capabilities with integrated car jump starting. Its 1548Wh battery delivers 1800W continuous output while adding peace of mind on long road trips. Perfect for campers and travelers who want comprehensive emergency power.",
+    "badge": "Best Jump Start Capable",
+    "image": "https://placehold.co/600x400/1e293b/fbbf24?text=VTOMAN+Jump+1800"
+  }
+]

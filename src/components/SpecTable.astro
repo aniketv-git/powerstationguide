@@ -1,0 +1,132 @@
+---
+interface Product {
+  [key: string]: any;
+}
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+
+// Format specs into sections
+const specs = {
+  power: [
+    { label: 'Capacity', value: `${product.capacity_wh?.toLocaleString() || 'N/A'} Wh` },
+    { label: 'Output Power', value: `${product.output_watts?.toLocaleString() || 'N/A'} W` },
+    { label: 'Peak Power', value: product.peak_watts ? `${product.peak_watts.toLocaleString()} W` : 'N/A' },
+  ],
+  ports: [
+    { label: 'AC Outlets', value: product.ac_outlets || 'N/A' },
+    { label: 'USB Ports', value: product.usb_ports || 'N/A' },
+    { label: 'USB-C Ports', value: product.usb_c_ports || 'N/A' },
+    { label: 'DC Output', value: product.dc_output ? 'Yes' : 'No' },
+  ],
+  charging: [
+    { label: 'Charging Time', value: product.charging_time || 'N/A' },
+    { label: 'Solar Capable', value: product.solar_capable ? 'Yes' : 'No' },
+    { label: 'Wall Charging', value: product.wall_charging ? 'Yes' : 'No' },
+    { label: 'Car Charging', value: product.car_charging ? 'Yes' : 'No' },
+  ],
+  physical: [
+    { label: 'Weight', value: product.weight_lbs ? `${product.weight_lbs} lbs` : 'N/A' },
+    { label: 'Dimensions', value: product.dimensions || 'N/A' },
+    { label: 'Color', value: product.color || 'N/A' },
+    { label: 'Warranty', value: product.warranty || 'Check with seller' },
+  ],
+};
+---
+
+<div class="w-full overflow-x-auto">
+  <div class="min-w-full">
+    <!-- Power Section -->
+    <div class="mb-6">
+      <h3 class="text-lg font-bold text-slate-900 mb-3 font-jakarta">Power Specifications</h3>
+      <table class="w-full border-collapse">
+        <tbody>
+          {specs.power.map((spec, idx) => (
+            <tr
+              class={idx % 2 === 0 ? 'bg-white' : 'bg-gray-50'}
+            >
+              <td class="px-4 py-3 font-semibold text-slate-900 border-b border-gray-200 w-1/2">
+                {spec.label}
+              </td>
+              <td class="px-4 py-3 text-slate-700 border-b border-gray-200">
+                {spec.value}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Ports Section -->
+    <div class="mb-6">
+      <h3 class="text-lg font-bold text-slate-900 mb-3 font-jakarta">Ports & Connections</h3>
+      <table class="w-full border-collapse">
+        <tbody>
+          {specs.ports.map((spec, idx) => (
+            <tr
+              class={idx % 2 === 0 ? 'bg-white' : 'bg-gray-50'}
+            >
+              <td class="px-4 py-3 font-semibold text-slate-900 border-b border-gray-200 w-1/2">
+                {spec.label}
+              </td>
+              <td class="px-4 py-3 text-slate-700 border-b border-gray-200">
+                {spec.value}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Charging Section -->
+    <div class="mb-6">
+      <h3 class="text-lg font-bold text-slate-900 mb-3 font-jakarta">Charging Options</h3>
+      <table class="w-full border-collapse">
+        <tbody>
+          {specs.charging.map((spec, idx) => (
+            <tr
+              class={idx % 2 === 0 ? 'bg-white' : 'bg-gray-50'}
+            >
+              <td class="px-4 py-3 font-semibold text-slate-900 border-b border-gray-200 w-1/2">
+                {spec.label}
+              </td>
+              <td class="px-4 py-3 text-slate-700 border-b border-gray-200">
+                {spec.value}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Physical Section -->
+    <div>
+      <h3 class="text-lg font-bold text-slate-900 mb-3 font-jakarta">Physical Details</h3>
+      <table class="w-full border-collapse">
+        <tbody>
+          {specs.physical.map((spec, idx) => (
+            <tr
+              class={idx % 2 === 0 ? 'bg-white' : 'bg-gray-50'}
+            >
+              <td class="px-4 py-3 font-semibold text-slate-900 border-b border-gray-200 w-1/2">
+                {spec.label}
+              </td>
+              <td class="px-4 py-3 text-slate-700 border-b border-gray-200">
+                {spec.value}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<style>
+  .font-jakarta {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+</style>

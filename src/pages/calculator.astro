@@ -1,0 +1,567 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PowerCalculator from '../components/PowerCalculator.jsx';
+import SchemaMarkup from '../components/SchemaMarkup.astro';
+import powerStations from '../data/power-stations.json';
+import devices from '../data/devices.json';
+
+const pageTitle = "Power Calculator — How Long Will Your Devices Run?";
+const pageDescription = "Use our free power calculator to determine how long your devices will run on a portable power station. Calculate runtime for camping, emergencies, and backup power.";
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Power Calculator', href: '/calculator' },
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How accurate is the power calculator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Our calculator is designed to provide realistic estimates based on manufacturer specifications and real-world efficiency factors. We apply an 85% efficiency factor to account for inverter losses, heat dissipation, and other factors that reduce usable power in real-world conditions. This means if a power station is rated for 1000Wh, you can realistically expect about 850Wh of usable energy. Your actual runtime may vary depending on age of the battery, ambient temperature, and how efficiently the devices use power."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the 85% efficiency factor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The efficiency factor accounts for real-world power loss. Power stations lose energy through the inverter (which converts DC battery power to AC), heat dissipation during operation, and the inability to use the last 10-15% of battery capacity to protect the battery's lifespan. An 85% efficiency factor is conservative and widely accepted in the industry. Some situations may see higher or lower efficiency—using AC devices with the inverter is less efficient than using USB or DC devices directly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I use the power calculator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Using the calculator is simple: 1) Select the devices you want to power by clicking 'Add Device' and choosing from our library of 100+ common electronics. 2) Each device shows its typical power consumption in watts. 3) Add multiple devices—the calculator automatically sums their power draw. 4) Choose a power station to see how long it will run all selected devices. 5) Compare different power stations by switching between them. 6) Export your results by taking a screenshot or printing the page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which devices use the most power?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "High-power devices include air compressors (700-1100W), electric kettles (1500W), hair dryers (1000-2000W), space heaters (750-1500W), and power tools. Mid-range devices are laptops (60-100W), refrigerators (400-800W), and TVs (50-150W). Low-power devices include phones (5-10W), LED lights (5-15W), and small fans (10-30W). The more high-power devices you try to run simultaneously, the less total runtime you'll achieve. Most power stations are rated for their continuous power output—exceeding this will drain the battery faster or trigger safety shutdowns."
+      }
+    }
+  ]
+};
+---
+
+<BaseLayout title={pageTitle} description={pageDescription}>
+  <SchemaMarkup data={faqSchema} />
+
+  <div class="calculator-wrapper">
+    <!-- Breadcrumbs -->
+    <Breadcrumbs items={breadcrumbs} />
+
+    <!-- Title Section -->
+    <section class="title-section">
+      <div class="container">
+        <h1>Power Calculator</h1>
+        <p class="subtitle">
+          Determine exactly how long your devices will run on any portable power station. Add your devices, select a power station, and see your runtime instantly.
+        </p>
+      </div>
+    </section>
+
+    <!-- Calculator Component -->
+    <section class="calculator-section">
+      <div class="container">
+        <PowerCalculator client:visible devices={devices} powerStations={powerStations} />
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+      <div class="container">
+        <h2>How the Power Calculator Works</h2>
+
+        <div class="how-it-works-grid">
+          <div class="step">
+            <div class="step-number">1</div>
+            <h3>Add Your Devices</h3>
+            <p>Click "Add Device" and select from over 100 common electronics. Each device shows its typical power consumption. Add as many devices as you plan to run simultaneously.</p>
+          </div>
+
+          <div class="step">
+            <div class="step-number">2</div>
+            <h3>Select a Power Station</h3>
+            <p>Choose from the full list of portable power stations in our database. The calculator instantly updates to show your total runtime across all selected devices.</p>
+          </div>
+
+          <div class="step">
+            <div class="step-number">3</div>
+            <h3>Compare Results</h3>
+            <p>Switch between different power stations to compare runtime. See side-by-side how long each model will support your specific power needs.</p>
+          </div>
+
+          <div class="step">
+            <div class="step-number">4</div>
+            <h3>Make Your Decision</h3>
+            <p>Export or screenshot your results. Use this data to choose the best power station for your budget and requirements.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Understanding Efficiency -->
+    <section class="efficiency-section">
+      <div class="container">
+        <h2>Understanding Real-World Efficiency</h2>
+
+        <div class="efficiency-content">
+          <div class="efficiency-text">
+            <p>
+              The power calculator applies an <strong>85% efficiency factor</strong> to all calculations. This accounts for real-world power losses that occur when using a portable power station. Here's why:
+            </p>
+
+            <h3>Where Power Is Lost</h3>
+            <ul class="efficiency-list">
+              <li>
+                <strong>Inverter Losses:</strong> Power stations use inverters to convert DC battery power to AC household power. This conversion loses 5-15% of energy as heat.
+              </li>
+              <li>
+                <strong>Battery Protection:</strong> Manufacturers design batteries to stop discharging at 10-15% capacity to protect battery lifespan and health.
+              </li>
+              <li>
+                <strong>Heat & Self-Discharge:</strong> The power station's electronics, wiring, and idle processes consume small amounts of power.
+              </li>
+              <li>
+                <strong>Device Inefficiency:</strong> Some devices are less efficient at low power levels or don't use power linearly.
+              </li>
+            </ul>
+
+            <p>
+              <strong>Example:</strong> A 1000Wh power station with our 85% efficiency factor gives you approximately 850Wh of usable power. If you run a 100W laptop, you'd expect around 8.5 hours of runtime (850Wh ÷ 100W).
+            </p>
+
+            <h3>Factors That Affect Actual Efficiency</h3>
+            <ul class="efficiency-list">
+              <li>Temperature: Cold weather reduces battery capacity and efficiency</li>
+              <li>Battery Age: Older batteries have lower capacity and efficiency</li>
+              <li>Device Type: AC devices through inverter are less efficient than DC/USB devices</li>
+              <li>Power Draw: Devices at maximum load may be less efficient than at moderate loads</li>
+            </ul>
+          </div>
+
+          <div class="efficiency-visual">
+            <div class="efficiency-card">
+              <h3>Power Station Capacity: 1000Wh</h3>
+              <div class="efficiency-bar">
+                <div class="efficiency-segment usable" style="width: 85%;">
+                  <span>Usable (85%)<br>850Wh</span>
+                </div>
+                <div class="efficiency-segment reserved" style="width: 15%;">
+                  <span>Reserved (15%)</span>
+                </div>
+              </div>
+              <p class="efficiency-note">The reserved capacity protects battery health and accounts for inverter losses</p>
+            </div>
+
+            <div class="example-card">
+              <h3>Runtime Example</h3>
+              <div class="example-item">
+                <div class="example-device">📱 Smartphone (10W)</div>
+                <div class="example-time">85 hours</div>
+              </div>
+              <div class="example-item">
+                <div class="example-device">💻 Laptop (65W)</div>
+                <div class="example-time">13 hours</div>
+              </div>
+              <div class="example-item">
+                <div class="example-device">🔌 100W Device</div>
+                <div class="example-time">8.5 hours</div>
+              </div>
+              <div class="example-item">
+                <div class="example-device">☕ 1500W Coffee Maker</div>
+                <div class="example-time">34 minutes</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+      <div class="container">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h3>How accurate is the power calculator?</h3>
+            <p>
+              Our calculator is designed to provide realistic estimates based on manufacturer specifications and real-world efficiency factors. We apply an 85% efficiency factor to account for inverter losses, heat dissipation, and other factors that reduce usable power in real-world conditions. This means if a power station is rated for 1000Wh, you can realistically expect about 850Wh of usable energy. Your actual runtime may vary depending on age of the battery, ambient temperature, and how efficiently the devices use power.
+            </p>
+          </div>
+
+          <div class="faq-item">
+            <h3>What is the 85% efficiency factor?</h3>
+            <p>
+              The efficiency factor accounts for real-world power loss. Power stations lose energy through the inverter (which converts DC battery power to AC), heat dissipation during operation, and the inability to use the last 10-15% of battery capacity to protect the battery's lifespan. An 85% efficiency factor is conservative and widely accepted in the industry. Some situations may see higher or lower efficiency—using AC devices with the inverter is less efficient than using USB or DC devices directly.
+            </p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Can I run multiple high-power devices at once?</h3>
+            <p>
+              Yes, as long as the sum of their power draw doesn't exceed the power station's continuous power rating. For example, a 2000W power station can run a 1000W device and a 500W device simultaneously (1500W total). However, running devices at maximum power will drain the battery much faster than running them at moderate load. Always check your power station's continuous and peak power ratings to avoid triggering safety shutdowns.
+            </p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Why is my actual runtime different from the calculation?</h3>
+            <p>
+              Several factors can affect real-world runtime: battery age reduces capacity, cold weather decreases efficiency, partial battery charges give less total energy, and some devices use variable power depending on what they're doing. The calculator assumes a full charge and optimal conditions. If you notice significant differences, consider factors like your power station's age, storage conditions, and whether you're using efficient DC power or less efficient AC inverter power.
+            </p>
+          </div>
+
+          <div class="faq-item">
+            <h3>Which devices use the most power?</h3>
+            <p>
+              High-power devices include air compressors (700-1100W), electric kettles (1500W), hair dryers (1000-2000W), space heaters (750-1500W), and power tools. Mid-range devices are laptops (60-100W), refrigerators (400-800W), and TVs (50-150W). Low-power devices include phones (5-10W), LED lights (5-15W), and small fans (10-30W). Focus on running devices with moderate power draw for maximum runtime.
+            </p>
+          </div>
+
+          <div class="faq-item">
+            <h3>How do I estimate power consumption for my device?</h3>
+            <p>
+              Check your device's manual or look at the label on the power adapter—wattage is usually printed there. You can also search "[device model] power consumption" online. If you can only find amps and volts, multiply them together: Watts = Volts × Amps. Our calculator database includes power estimates for over 100 common devices, so most items will already be in the list. When in doubt, estimate on the high side to be conservative.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <div class="container">
+        <h2>Ready to Choose Your Power Station?</h2>
+        <p>Compare all our top-rated models with detailed specifications and customer reviews</p>
+        <a href="/compare/best-portable-power-stations" class="cta-button">
+          View All Power Stations
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <style>
+    .calculator-wrapper {
+      background: white;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Title Section */
+    .title-section {
+      padding: 60px 20px;
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    }
+
+    .title-section h1 {
+      font-size: 44px;
+      margin: 0 0 20px;
+      color: #1e293b;
+    }
+
+    .subtitle {
+      font-size: 18px;
+      color: #475569;
+      margin: 0;
+      max-width: 700px;
+      line-height: 1.7;
+    }
+
+    /* Calculator Section */
+    .calculator-section {
+      padding: 60px 20px;
+      background: white;
+    }
+
+    /* How It Works */
+    .how-it-works {
+      padding: 80px 20px;
+      background: #f8fafc;
+    }
+
+    .how-it-works h2 {
+      font-size: 36px;
+      text-align: center;
+      margin: 0 0 50px;
+      color: #1e293b;
+    }
+
+    .how-it-works-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+    }
+
+    .step {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .step-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 50px;
+      height: 50px;
+      background: #fbbf24;
+      color: #1e293b;
+      font-size: 24px;
+      font-weight: 800;
+      border-radius: 50%;
+      margin: 0 0 20px;
+    }
+
+    .step h3 {
+      font-size: 20px;
+      margin: 0 0 15px;
+      color: #1e293b;
+    }
+
+    .step p {
+      margin: 0;
+      color: #64748b;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    /* Efficiency Section */
+    .efficiency-section {
+      padding: 80px 20px;
+      background: white;
+    }
+
+    .efficiency-section h2 {
+      font-size: 36px;
+      margin: 0 0 50px;
+      color: #1e293b;
+    }
+
+    .efficiency-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .efficiency-text h3 {
+      font-size: 20px;
+      margin: 30px 0 15px;
+      color: #1e293b;
+    }
+
+    .efficiency-text p {
+      color: #475569;
+      line-height: 1.8;
+      margin: 0 0 20px;
+    }
+
+    .efficiency-list {
+      list-style: none;
+      margin: 0 0 20px;
+      padding: 0;
+    }
+
+    .efficiency-list li {
+      padding: 12px 0;
+      color: #475569;
+      line-height: 1.6;
+    }
+
+    .efficiency-card {
+      background: #f8fafc;
+      padding: 30px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+    }
+
+    .efficiency-card h3 {
+      margin: 0 0 20px;
+      font-size: 18px;
+      color: #1e293b;
+    }
+
+    .efficiency-bar {
+      display: flex;
+      border-radius: 8px;
+      overflow: hidden;
+      height: 60px;
+      margin-bottom: 15px;
+    }
+
+    .efficiency-segment {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .usable {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+    }
+
+    .reserved {
+      background: #cbd5e1;
+    }
+
+    .efficiency-note {
+      font-size: 13px;
+      color: #64748b;
+      margin: 0;
+      font-style: italic;
+    }
+
+    .example-card {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      border: 2px solid #e2e8f0;
+    }
+
+    .example-card h3 {
+      margin: 0 0 20px;
+      font-size: 18px;
+      color: #1e293b;
+    }
+
+    .example-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .example-item:last-child {
+      border-bottom: none;
+    }
+
+    .example-device {
+      font-size: 15px;
+      color: #475569;
+    }
+
+    .example-time {
+      font-weight: 700;
+      color: #fbbf24;
+      font-size: 16px;
+    }
+
+    /* FAQ Section */
+    .faq-section {
+      padding: 80px 20px;
+      background: #f8fafc;
+    }
+
+    .faq-section h2 {
+      font-size: 36px;
+      text-align: center;
+      margin: 0 0 50px;
+      color: #1e293b;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+    }
+
+    .faq-item {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      border-left: 4px solid #fbbf24;
+    }
+
+    .faq-item h3 {
+      font-size: 18px;
+      margin: 0 0 15px;
+      color: #1e293b;
+    }
+
+    .faq-item p {
+      margin: 0;
+      color: #475569;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    /* CTA Section */
+    .cta-section {
+      padding: 80px 20px;
+      text-align: center;
+      background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+      color: white;
+    }
+
+    .cta-section h2 {
+      font-size: 36px;
+      margin: 0 0 15px;
+    }
+
+    .cta-section > .container > p {
+      font-size: 18px;
+      margin: 0 0 30px;
+      opacity: 0.95;
+    }
+
+    .cta-button {
+      display: inline-block;
+      padding: 14px 40px;
+      background: #fbbf24;
+      color: #1e293b;
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      font-size: 16px;
+    }
+
+    .cta-button:hover {
+      background: #f59e0b;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+      .title-section h1 {
+        font-size: 32px;
+      }
+
+      .how-it-works h2,
+      .efficiency-section h2,
+      .faq-section h2,
+      .cta-section h2 {
+        font-size: 28px;
+      }
+
+      .efficiency-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .how-it-works-grid {
+        gap: 20px;
+      }
+    }
+  </style>
+</BaseLayout>

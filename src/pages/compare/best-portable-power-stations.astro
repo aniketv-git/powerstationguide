@@ -1,0 +1,300 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import ComparisonTable from '../../components/ComparisonTable.jsx';
+import AffiliateButton from '../../components/AffiliateButton.astro';
+import SchemaMarkup from '../../components/SchemaMarkup.astro';
+import powerStations from '../../data/power-stations.json';
+
+const title = "Best Portable Power Stations 2024 — Expert Comparison & Reviews";
+const description = "Compare the top portable power stations of 2024. Our expert guide covers capacity, output, portability, and value for camping, home backup, and emergency power.";
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Compare', href: '/compare/' },
+  { name: 'Best Portable Power Stations', href: '/compare/best-portable-power-stations' }
+];
+
+const topPicks = [
+  { category: 'Best Overall', winner: 'EcoFlow Delta 3', anchor: '#ecoflow-delta-3' },
+  { category: 'Best for Camping', winner: 'Jackery Explorer 1000', anchor: '#jackery-explorer-1000' },
+  { category: 'Best Budget', winner: 'Anker 757', anchor: '#anker-757' },
+  { category: 'Best for Home Backup', winner: 'EcoFlow Delta Max', anchor: '#ecoflow-delta-max' },
+];
+---
+
+<BaseLayout title={title} description={description}>
+  <Breadcrumbs items={breadcrumbs} />
+
+  <h1>Best Portable Power Stations of 2024</h1>
+
+  <section class="methodology">
+    <h2>Our Evaluation Methodology</h2>
+    <p>Selecting the right portable power station requires understanding which features matter most for your use case. We evaluated every product across five critical dimensions to ensure our recommendations serve different needs and budgets.</p>
+
+    <p><strong>Capacity (Watt-hours)</strong> determines how much energy the unit stores and how many devices it can power simultaneously. We prioritize usable capacity while noting that manufacturers sometimes advertise peak capacities. <strong>Power Output</strong> matters because most devices have starting power demands higher than running power. We examine both continuous watts and surge watts to understand what the unit can actually power.</p>
+
+    <p><strong>Portability</strong> includes weight, dimensions, and handle design—especially important for camping and outdoor use. <strong>Build Quality</strong> reflects materials, customer reliability reports, warranty coverage, and real-world durability. <strong>Value</strong> balances price against features, considering cost-per-watt-hour and included accessories. We weight these factors differently depending on the intended use case, from lightweight camping to heavy-duty home backup.</p>
+  </section>
+
+  <section class="top-picks">
+    <h2>Our Top Picks</h2>
+    <ul class="picks-list">
+      {topPicks.map(pick => (
+        <li><strong>{pick.category}:</strong> <a href={pick.anchor}>{pick.winner}</a></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="comparison-section">
+    <h2>Complete Power Station Comparison</h2>
+    <ComparisonTable
+      products={powerStations}
+      client:visible
+    />
+  </section>
+
+  <section class="detailed-picks">
+    <h2>In-Depth Reviews of Top Picks</h2>
+
+    <article class="product-review">
+      <div id="ecoflow-delta-3" class="review-anchor"></div>
+      {powerStations.find(p => p.id === 'ecoflow-delta-3') && (
+        <div class="product-review-card">
+          <ProductCard
+            product={powerStations.find(p => p.id === 'ecoflow-delta-3')}
+          />
+          <div class="review-content">
+            <h3>EcoFlow Delta 3 — Best Overall Power Station</h3>
+            <p>The EcoFlow Delta 3 represents the best balance of capacity, speed, and features in the 2024 market. With 3,072Wh of storage and 3,000W continuous output (7,000W surge), it handles almost any household appliance except heavy HVAC systems. The standout feature is UPS functionality with zero-transfer time—when grid power drops, the Delta 3 instantly switches to battery without interruption, making it exceptional for protecting computers, security systems, and other sensitive electronics. Fast charging deserves special attention: the Delta 3 reaches 80% capacity in just 45 minutes from a wall outlet, and it accepts up to 1,600W of solar input for outdoor self-sufficiency.</p>
+            <p><strong>Best for:</strong> Home emergency backup, off-grid living, powering an entire room of devices simultaneously, users who want installation-ready features like app-based monitoring and firmware updates.</p>
+          </div>
+        </div>
+      )}
+    </article>
+
+    <article class="product-review">
+      <div id="jackery-explorer-1000" class="review-anchor"></div>
+      {powerStations.find(p => p.id === 'jackery-explorer-1000') && (
+        <div class="product-review-card">
+          <ProductCard
+            product={powerStations.find(p => p.id === 'jackery-explorer-1000')}
+          />
+          <div class="review-content">
+            <h3>Jackery Explorer 1000 — Best for Camping</h3>
+            <p>The Jackery Explorer 1000 hits the sweet spot for camping enthusiasts who want serious capacity without excessive weight. At 28 pounds and 1,002Wh capacity, it runs a small air fryer, multiple device chargers, laptop, and mini-fridge simultaneously. The 2,000W output handles most camping appliances, including essential tools and cooking equipment. Jackery's solar panel ecosystem is mature and reliable; the Explorer 1000 pairs seamlessly with their 400W solar panel array for weekend trips with zero reliance on camp hookups. The user interface is refreshingly simple—physical buttons for each output type prevent accidental disconnects that plague some competitors.</p>
+            <p><strong>Best for:</strong> Camping trips lasting 2-5 days, outdoor enthusiasts prioritizing proven reliability over cutting-edge features, users building a solar power system incrementally, anyone who wants to avoid smartphone app dependency.</p>
+          </div>
+        </div>
+      )}
+    </article>
+
+    <article class="product-review">
+      <div id="anker-757" class="review-anchor"></div>
+      {powerStations.find(p => p.id === 'anker-757') && (
+        <div class="product-review-card">
+          <ProductCard
+            product={powerStations.find(p => p.id === 'anker-757')}
+          />
+          <div class="review-content">
+            <h3>Anker 757 — Best Budget Power Station</h3>
+            <p>Anker delivers surprising capability at an entry-level price point with the 757 PowerHouse. At 768Wh and 1,500W continuous output, it handles phones, tablets, laptops, and small appliances without compromise in reliability. Anker's reputation for durable consumer electronics extends to this unit; the 757 carries a 5-year warranty and shows strong customer satisfaction. The build quality punches above its price tag with solid metal casing and thoughtful port arrangement. Charging speed is reasonable at 2 hours from AC, making it practical for grab-and-go scenarios. Where the 757 makes trade-offs is in advanced features—no UPS function, no app monitoring, no modular expansion options—but these aren't critical for users who prioritize straightforward, dependable power in a compact package.</p>
+            <p><strong>Best for:</strong> First-time power station buyers, weekend car camping, emergency backup during occasional outages, anyone wanting to test portable power without major investment, small households with limited power needs.</p>
+          </div>
+        </div>
+      )}
+    </article>
+
+    <article class="product-review">
+      <div id="ecoflow-delta-max" class="review-anchor"></div>
+      {powerStations.find(p => p.id === 'ecoflow-delta-max') && (
+        <div class="product-review-card">
+          <ProductCard
+            product={powerStations.find(p => p.id === 'ecoflow-delta-max')}
+          />
+          <div class="review-content">
+            <h3>EcoFlow Delta Max — Best for Home Backup</h3>
+            <p>The EcoFlow Delta Max is the entry point to whole-home backup with a base 2,016Wh (expandable to 3,024Wh or beyond with battery modules). The 3,000W continuous output powers essential home systems: refrigerator, well pump, sump pump, and entertainment systems. The ability to expand capacity is critical for serious home backup scenarios—buy the base unit now and add batteries later as your needs grow or budget allows. Smart management via the EcoFlow app lets you set power budgets, track consumption patterns, and even enable specific outlet priority. Fast-charging technology reaches 80% in 50 minutes from a Level 2 EV charger connection, meaning you could top off between grid outages in some regions.</p>
+            <p><strong>Best for:</strong> Homeowners in outage-prone areas, whole-home backup planning, users who want expandable capacity, those integrating solar panels and battery storage, anyone needing smart home integration and monitoring capabilities.</p>
+          </div>
+        </div>
+      )}
+    </article>
+  </section>
+
+  <section class="buying-guide">
+    <h2>What to Look For in a Portable Power Station</h2>
+
+    <div class="guide-section">
+      <h3>Watt-Hours (Wh): Your Energy Storage Tank</h3>
+      <p>Watt-hours measure total energy storage. Think of it like a fuel tank capacity. A 1,000Wh station powers a laptop (50W) for 20 hours, or a mini-fridge (150W) for roughly 6-7 hours of continuous use. Most people underestimate their power needs, so consider your actual consumption before choosing. A 500Wh unit suits occasional trips; 1,000Wh handles regular camping; 2,000Wh+ powers home backup or off-grid living.</p>
+    </div>
+
+    <div class="guide-section">
+      <h3>Output Watts: What Can It Actually Power?</h3>
+      <p>Continuous watts matter more than you'd think. A microwave rated 1,200W requires a station with at least 1,200W continuous output. If you need multiple devices simultaneously, add their running wattages. Many quality power stations list both continuous watts and surge watts (temporary peak capacity). Surge wattage is helpful for devices like air compressors that briefly draw extra power on startup.</p>
+    </div>
+
+    <div class="guide-section">
+      <h3>Charging Speed: AC vs. Solar vs. Car</h3>
+      <p>AC charging speed ranges from 2-10 hours depending on wattage accepted. Solar charging depends on panel quality and weather—realistically expect 40-60% slower charging than advertised in typical conditions. Car charging through a 12V port works but charges slowly; some newer units accept fast DC input. If you plan regular solar use, prioritize models with high solar input wattage (800W+).</p>
+    </div>
+
+    <div class="guide-section">
+      <h3>Weight and Portability: The Practical Limit</h3>
+      <p>Everything under 30 pounds handles as a backpack. 30-50 pounds needs two people or a cart for comfortable transport. Above 50 pounds, you're looking at semi-permanent home backup rather than portable camping. Handle design matters significantly—reinforced handles with padding reduce fatigue on longer carry distances.</p>
+    </div>
+
+    <div class="guide-section">
+      <h3>Ports: Matching Your Device Ecosystem</h3>
+      <p>Count your actual device needs: USB-C, USB-A, AC outlets, car ports, wireless charging. Premium units include USB-C Power Delivery (65W+) which charges laptops directly. Budget models sometimes skimp on port selection, forcing adapter use. Solar-ready units should have dedicated solar ports rather than forcing AC charging setup for panel use.</p>
+    </div>
+
+    <div class="guide-section">
+      <h3>Warranty and Build Quality: Long-term Reliability</h3>
+      <p>Industry-leading warranties are 5+ years. Battery degradation is normal—expect 80% capacity after 5 years of regular use. Premium brands like EcoFlow and Jackery offer customer service that actually honors warranties. Cheaper units sometimes have 1-2 year coverage that's difficult to claim. Read actual customer reviews before purchase, not just manufacturer specs.</p>
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq-item">
+      <h3>How long do portable power stations last?</h3>
+      <p>Most units have 5-10 year lifespans with proper care. Battery capacity degrades gradually—expect 80% capacity after 5 years of regular daily use. High-quality units maintain 90%+ capacity over the same period. Store in cool, dry conditions and avoid complete discharge cycles to maximize lifespan.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Can I use a power station while it's charging?</h3>
+      <p>Yes, most modern units support pass-through charging, allowing simultaneous charging and output. This is particularly useful when plugged into AC at home—the unit powers your devices while also building charge. A few budget models don't support this, so verify specifications.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>What's the difference between Wh and Ah ratings?</h3>
+      <p>Watt-hours (Wh) is the industry standard for comparison. Amp-hours (Ah) measures charge quantity but depends on voltage. A 48V 50Ah battery equals 2,400Wh, while a 12V 50Ah battery equals only 600Wh. Always compare Wh ratings for accurate capacity comparison.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Can power stations be used in cold weather?</h3>
+      <p>Performance degrades significantly below 32°F. Most units won't charge below freezing. For winter use, keep the unit in an insulated bag or shelter. Some premium models have heating features to maintain operation in cold climates.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Should I buy a power station or portable solar panels?</h3>
+      <p>You need both for serious off-grid use. A power station alone relies on AC charging, limiting portability. Solar panels alone don't store energy for night use. Together, they create a complete off-grid power system. Start with the power station if budgeting is tight.</p>
+    </div>
+  </section>
+
+  <SchemaMarkup
+    type="BreadcrumbList"
+    data={breadcrumbs.map((item, index) => ({
+      position: index + 1,
+      name: item.name,
+      item: `https://yoursite.com${item.href}`
+    }))}
+  />
+</BaseLayout>
+
+<style>
+  h1 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    color: #1a1a1a;
+  }
+
+  h2 {
+    font-size: 1.8rem;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    color: #2c3e50;
+  }
+
+  h3 {
+    font-size: 1.3rem;
+    margin-top: 1.5rem;
+    margin-bottom: 0.8rem;
+    color: #34495e;
+  }
+
+  .methodology, .top-picks, .buying-guide, .faq {
+    margin: 2rem 0;
+    padding: 1.5rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+  }
+
+  .picks-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .picks-list li {
+    margin: 0.8rem 0;
+    font-size: 1.1rem;
+  }
+
+  .picks-list a {
+    color: #0066cc;
+    text-decoration: none;
+  }
+
+  .picks-list a:hover {
+    text-decoration: underline;
+  }
+
+  .comparison-section {
+    margin: 3rem 0;
+  }
+
+  .detailed-picks {
+    margin: 3rem 0;
+  }
+
+  .product-review {
+    margin: 2rem 0;
+    padding: 1.5rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+  }
+
+  .product-review-card {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  @media (max-width: 768px) {
+    .product-review-card {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .review-content p {
+    margin-bottom: 1rem;
+    line-height: 1.6;
+    color: #444;
+  }
+
+  .guide-section {
+    margin-bottom: 1.5rem;
+  }
+
+  .faq-item {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .faq-item:last-child {
+    border-bottom: none;
+  }
+
+  .review-anchor {
+    visibility: hidden;
+    position: relative;
+    top: -100px;
+  }
+</style>

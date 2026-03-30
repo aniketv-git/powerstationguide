@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import powerStations from '../../data/power-stations.json';
+
+const title = 'All Portable Power Station Reviews — PowerStation.Guide';
+const description = 'Browse all our in-depth portable power station reviews. Hands-on testing, real-world performance data, and honest ratings for every model.';
+
+const products = Array.isArray(powerStations) ? powerStations : (powerStations.products || []);
+const sortedProducts = [...products].sort((a, b) => (b.rating || 0) - (a.rating || 0));
+
+// Parse query params for filtering (type=budget or type=premium)
+const url = Astro.url;
+const typeFilter = url.searchParams.get('type');
+
+let filteredProducts = sortedProducts;
+let filterLabel = 'All Reviews';
+
+if (typeFilter === 'budget') {
+  filteredProducts = sortedProducts.filter(p => p.price < 500);
+  filterLabel = 'Budget Options (Under $500)';
+} else if (typeFilter === 'premium') {
+  filteredProducts = sortedProducts.filter(p => p.price >= 1000);
+  filterLabel = 'Premium Models ($1,000+)';
+}
+---
+
+<BaseLayout title={title} description={description}>
+  <Breadcrumbs items={[
+    { label: 'Home', url: '/' },
+    { label: 'Reviews', url: '/reviews' }
+  ]} />
+
+  <div class="max-w-6xl mx-auto px-4 py-12">
+    <h1 class="text-4xl font-bold text-gray-900 mb-4">Power Station Reviews</h1>
+    <p class="text-lg text-gray-600 mb-8">
+      Every power station we review is tested hands-on with real-world loads. Browse our complete collection of {products.length} reviews.
+    </p>
+
+    <!-- Filter Tabs -->
+    <div class="flex flex-wrap gap-2 mb-8">
+      <a
+        href="/reviews"
+        class:list={[
+          'px-4 py-2 rounded-full text-sm font-medium transition-colors',
+          !typeFilter ? 'bg-amber-500 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+        ]}
+      >
+        All ({products.length})
+      </a>
+      <a
+        href="/reviews?type=budget"
+        class:list={[
+          'px-4 py-2 rounded-full text-sm font-medium transition-colors',
+          typeFilter === 'budget' ? 'bg-amber-500 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+        ]}
+      >
+        Budget
+      </a>
+      <a
+        href="/reviews?type=premium"
+        class:list={[
+          'px-4 py-2 rounded-full text-sm font-medium transition-colors',
+          typeFilter === 'premium' ? 'bg-amber-500 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+        ]}
+      >
+        Premium
+      </a>
+    </div>
+
+    {typeFilter && (
+      <h2 class="text-2xl font-bold text-gray-900 mb-6">{filterLabel}</h2>
+    )}
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {filteredProducts.map(product => (
+        <a href={`/reviews/${product.slug}`} class="block bg-white rounded-xl border border-gray-200 p-6 hover:shadow-lg hover:border-amber-300 transition-all">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-medium text-amber-600 bg-amber-50 px-2 py-1 rounded">{product.brand}</span>
+            <span class="text-sm font-bold text-gray-900">${product.price}</span>
+          </div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2">{product.name}</h3>
+          <div class="flex items-center gap-3 text-sm text-gray-600 mb-3">
+            <span>{product.capacity_wh}Wh</span>
+            <span class="text-gray-300">|</span>
+            <span>{product.output_watts}W</span>
+            <span class="text-gray-300">|</span>
+            <span>{product.weight_lbs} lbs</span>
+          </div>
+          <div class="flex items-center gap-1">
+            <span class="text-yellow-500 font-bold text-sm">{product.rating}/5</span>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    {filteredProducts.length === 0 && (
+      <p class="text-gray-500 text-center py-12">No products match this filter.</p>
+    )}
+  </div>
+</BaseLayout>

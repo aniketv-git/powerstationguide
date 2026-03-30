@@ -1,0 +1,187 @@
+---
+import powerStations from '../../data/power-stations.json';
+
+// Generate static paths for all products
+export async function getStaticPaths() {
+  const products = Array.isArray(powerStations) ? powerStations : (powerStations.products || []);
+  return products.map((station: any) => ({
+    params: { slug: station.slug },
+    props: { station }
+  }));
+}
+
+interface Props {
+  station: any;
+}
+
+const { station } = Astro.props;
+
+// Map slugs to known Amazon ASINs for direct product links
+const asinMap: Record<string, string> = {
+  'jackery-explorer-300-plus': 'B0CX4SP5QG',
+  'jackery-explorer-1000-plus': 'B0CX4PL5Q5',
+  'ecoflow-delta-2-max': 'B0BZ74Y4W6',
+  'ecoflow-river-2': 'B0BH2RNHZS',
+  'ecoflow-river-2-pro': 'B0BT3H7DCP',
+  'bluetti-ac200max': 'B09PB32P49',
+  'bluetti-eb3a': 'B09YRGMHQ4',
+  'anker-solix-c1000': 'B0BZ621GBF',
+  'goal-zero-yeti-500x': 'B08K2YCJD3',
+  'goal-zero-yeti-1500x': 'B08PDWGKWF',
+};
+
+const TAG = 'powerstationguide-20';
+const asin = asinMap[station.slug];
+const affiliateUrl = asin
+  ? `https://www.amazon.com/dp/${asin}?tag=${TAG}`
+  : `https://www.amazon.com/s?k=${encodeURIComponent(station.name)}&tag=${TAG}`;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redirecting to {station.name}</title>
+    <meta http-equiv="refresh" content={`3;url=${affiliateUrl}`} />
+  </head>
+  <body class="redirect-body">
+    <div class="redirect-container">
+      <div class="redirect-content">
+        <h1>Redirecting you to {station.name} on Amazon...</h1>
+
+        <div class="spinner"></div>
+
+        <p class="redirect-message">
+          Please wait while we redirect you to the product page.
+        </p>
+
+        <p class="manual-redirect">
+          If you're not redirected automatically,
+          <a href={affiliateUrl}>click here to continue</a>.
+        </p>
+
+        <div class="disclosure">
+          <p>
+            <strong>Affiliate Disclosure:</strong> This is an affiliate link. When you purchase through this link, we may earn a commission at no additional cost to you. This helps us continue providing free reviews and guides.
+          </p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  .redirect-body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  .redirect-container {
+    width: 100%;
+    max-width: 500px;
+  }
+
+  .redirect-content {
+    background: white;
+    border-radius: 12px;
+    padding: 3rem 2rem;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  }
+
+  h1 {
+    font-size: 1.5rem;
+    color: #1a1a1a;
+    margin-bottom: 2rem;
+    line-height: 1.4;
+  }
+
+  .spinner {
+    width: 50px;
+    height: 50px;
+    margin: 0 auto 2rem;
+    border: 4px solid #e2e8f0;
+    border-top: 4px solid #fbbf24;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .redirect-message {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 2rem;
+  }
+
+  .manual-redirect {
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 2rem;
+  }
+
+  .manual-redirect a {
+    color: #fbbf24;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+  }
+
+  .manual-redirect a:hover {
+    color: #f59e0b;
+    text-decoration: underline;
+  }
+
+  .disclosure {
+    background: #f0f4f8;
+    border-left: 4px solid #fbbf24;
+    padding: 1rem;
+    border-radius: 4px;
+    text-align: left;
+    margin-top: 1.5rem;
+  }
+
+  .disclosure p {
+    font-size: 0.85rem;
+    color: #555;
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .disclosure strong {
+    color: #1a1a1a;
+  }
+
+  @media (max-width: 480px) {
+    .redirect-content {
+      padding: 2rem 1.5rem;
+    }
+
+    h1 {
+      font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .spinner {
+      width: 40px;
+      height: 40px;
+      margin-bottom: 1.5rem;
+    }
+  }
+</style>

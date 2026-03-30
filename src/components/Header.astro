@@ -1,0 +1,96 @@
+---
+// Header.astro - Responsive navigation with logo and mobile hamburger menu
+---
+
+<header class="sticky top-0 z-50 bg-slate-800 text-white shadow-lg">
+  <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Mobile Menu Toggle (must be sibling of mobile menu for peer-checked to work) -->
+    <input type="checkbox" id="menu-toggle" class="hidden peer" />
+
+    <div class="flex items-center justify-between h-16">
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-2 group">
+        <svg
+          class="w-6 h-6 text-amber-400 group-hover:text-amber-300 transition-colors"
+          fill="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"
+          />
+        </svg>
+        <span class="font-bold text-lg font-jakarta">PowerStation.Guide</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="/reviews" class="hover:text-amber-400 transition-colors font-medium">Reviews</a>
+        <a href="/compare" class="hover:text-amber-400 transition-colors font-medium">Compare</a>
+        <a href="/calculator" class="hover:text-amber-400 transition-colors font-medium">Calculator</a>
+        <a href="/use-cases" class="hover:text-amber-400 transition-colors font-medium">Use Cases</a>
+        <a href="/deals" class="hover:text-amber-400 transition-colors font-medium">Deals</a>
+      </div>
+
+      <!-- Mobile Menu Button (hamburger) -->
+      <label for="menu-toggle" class="md:hidden cursor-pointer p-2 rounded hover:bg-slate-700 transition-colors" aria-label="Toggle navigation menu">
+        <svg
+          class="w-6 h-6 hover:text-amber-400 transition-colors"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M4 6h16M4 12h16M4 18h16"
+          />
+        </svg>
+      </label>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div
+      class="md:hidden max-h-0 overflow-hidden peer-checked:max-h-64 transition-all duration-300 bg-slate-700"
+    >
+      <div class="px-2 pt-2 pb-3 space-y-1">
+        <a
+          href="/reviews"
+          class="block px-3 py-2 rounded-md hover:bg-slate-600 text-white font-medium transition-colors"
+        >
+          Reviews
+        </a>
+        <a
+          href="/compare"
+          class="block px-3 py-2 rounded-md hover:bg-slate-600 text-white font-medium transition-colors"
+        >
+          Compare
+        </a>
+        <a
+          href="/calculator"
+          class="block px-3 py-2 rounded-md hover:bg-slate-600 text-white font-medium transition-colors"
+        >
+          Calculator
+        </a>
+        <a
+          href="/use-cases"
+          class="block px-3 py-2 rounded-md hover:bg-slate-600 text-white font-medium transition-colors"
+        >
+          Use Cases
+        </a>
+        <a
+          href="/deals"
+          class="block px-3 py-2 rounded-md hover:bg-slate-600 text-white font-medium transition-colors"
+        >
+          Deals
+        </a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<style>
+  .font-jakarta {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+</style>

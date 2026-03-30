@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+
+const title = 'Power Station Use Cases — PowerStation.Guide';
+const description = 'Discover how portable power stations fit into your lifestyle. From camping and van life to home backup and emergency preparedness.';
+
+const useCases = [
+  {
+    title: 'Camping & Overlanding',
+    url: '/use-cases/camping',
+    description: 'Power your campsite essentials — from lights and fans to mini-fridges and phone chargers.',
+    icon: '⛺'
+  },
+  {
+    title: 'Home Backup',
+    url: '/use-cases/home-backup',
+    description: 'Keep critical appliances running during power outages with a high-capacity power station.',
+    icon: '🏠'
+  },
+  {
+    title: 'Emergency Preparedness',
+    url: '/use-cases/emergency-prep',
+    description: 'Be ready for storms, wildfires, and grid failures with reliable portable power.',
+    icon: '🔦'
+  },
+  {
+    title: 'Van Life & Mobile Living',
+    url: '/use-cases/van-life',
+    description: 'Power your mobile lifestyle — laptops, cooking gear, and entertainment on the road.',
+    icon: '🚐'
+  }
+];
+---
+
+<BaseLayout title={title} description={description}>
+  <Breadcrumbs items={[
+    { label: 'Home', url: '/' },
+    { label: 'Use Cases', url: '/use-cases' }
+  ]} />
+
+  <div class="max-w-4xl mx-auto px-4 py-12">
+    <h1 class="text-4xl font-bold text-gray-900 mb-4">Use Cases</h1>
+    <p class="text-lg text-gray-600 mb-10">
+      The right power station depends on how you plan to use it. Explore our guides to find the best match for your needs.
+    </p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {useCases.map(uc => (
+        <a href={uc.url} class="block bg-white rounded-xl border border-gray-200 p-8 hover:shadow-lg hover:border-amber-300 transition-all text-center">
+          <span class="text-4xl mb-4 block">{uc.icon}</span>
+          <h2 class="text-xl font-semibold text-gray-900 mb-2">{uc.title}</h2>
+          <p class="text-gray-600">{uc.description}</p>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

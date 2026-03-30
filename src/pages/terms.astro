@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+
+const title = 'Terms of Service — PowerStation.Guide';
+const description = 'PowerStation.Guide terms of service. Read our terms and conditions for using this website.';
+const lastUpdated = 'March 2026';
+---
+
+<BaseLayout title={title} description={description}>
+  <Breadcrumbs items={[
+    { label: 'Home', url: '/' },
+    { label: 'Terms of Service', url: '/terms' }
+  ]} />
+
+  <div class="max-w-3xl mx-auto px-4 py-12 prose prose-gray">
+    <h1>Terms of Service</h1>
+    <p class="text-sm text-gray-500">Last updated: {lastUpdated}</p>
+
+    <h2>Acceptance of Terms</h2>
+    <p>
+      By accessing and using PowerStation.Guide ("this website"), you accept and agree to be bound by these Terms of Service. If you do not agree with any part of these terms, please do not use this website.
+    </p>
+
+    <h2>Content & Reviews</h2>
+    <p>
+      All reviews, comparisons, and recommendations on this site represent our honest opinions based on hands-on testing and research. Product specifications, prices, and availability may change after publication. We make every effort to keep our content accurate but cannot guarantee that all information is current at all times.
+    </p>
+
+    <h2>Affiliate Disclosure</h2>
+    <p>
+      PowerStation.Guide participates in affiliate marketing programs, including the Amazon Associates Program. When you click on affiliate links and make a purchase, we may earn a commission at no additional cost to you. This compensation helps us maintain this website and continue producing independent reviews.
+    </p>
+
+    <h2>Disclaimer of Warranties</h2>
+    <p>
+      This website and its content are provided "as is" without warranties of any kind, either express or implied. We do not warrant that the information on this site is complete, accurate, or up to date. Product recommendations are based on our testing and opinions and should not be taken as professional electrical or safety advice.
+    </p>
+
+    <h2>Limitation of Liability</h2>
+    <p>
+      PowerStation.Guide shall not be held liable for any damages arising from the use of this website or reliance on any information provided herein, including product purchase decisions made based on our reviews.
+    </p>
+
+    <h2>Intellectual Property</h2>
+    <p>
+      All original content on this website, including text, graphics, and logos, is the property of PowerStation.Guide and is protected by copyright laws. Product names, trademarks, and images belong to their respective owners.
+    </p>
+
+    <h2>Changes to These Terms</h2>
+    <p>
+      We reserve the right to update these terms at any time. Changes will be posted on this page with an updated revision date. Continued use of the website after changes constitutes acceptance of the new terms.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      Questions about these terms? Please <a href="/contact">contact us</a>.
+    </p>
+  </div>
+</BaseLayout>

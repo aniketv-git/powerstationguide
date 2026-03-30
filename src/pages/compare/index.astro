@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+
+const title = 'Power Station Comparisons — PowerStation.Guide';
+const description = 'Compare portable power stations side-by-side. Find the best model for camping, home backup, van life, and more with our detailed comparison guides.';
+
+const comparisons = [
+  {
+    title: 'Best Portable Power Stations',
+    url: '/compare/best-portable-power-stations',
+    description: 'Our overall top picks for portable power stations across all categories and budgets.',
+    category: 'Overall'
+  },
+  {
+    title: 'Best for Camping',
+    url: '/compare/best-for-camping',
+    description: 'Lightweight, portable models that are perfect for camping trips and outdoor adventures.',
+    category: 'Use Case'
+  },
+  {
+    title: 'Best for Home Backup',
+    url: '/compare/best-for-home-backup',
+    description: 'High-capacity power stations that can keep your home essentials running during outages.',
+    category: 'Use Case'
+  },
+  {
+    title: 'Best Under $500',
+    url: '/compare/best-under-500',
+    description: 'The best value power stations for budget-conscious buyers without sacrificing quality.',
+    category: 'Budget'
+  },
+  {
+    title: 'Jackery vs EcoFlow',
+    url: '/compare/jackery-vs-ecoflow',
+    description: 'A head-to-head comparison of the two biggest brands in portable power.',
+    category: 'Brand Battle'
+  }
+];
+---
+
+<BaseLayout title={title} description={description}>
+  <Breadcrumbs items={[
+    { label: 'Home', url: '/' },
+    { label: 'Compare', url: '/compare' }
+  ]} />
+
+  <div class="max-w-4xl mx-auto px-4 py-12">
+    <h1 class="text-4xl font-bold text-gray-900 mb-4">Comparison Guides</h1>
+    <p class="text-lg text-gray-600 mb-10">
+      Not sure which power station is right for you? Our side-by-side comparisons break down the specs, performance, and value so you can choose with confidence.
+    </p>
+
+    <div class="space-y-4">
+      {comparisons.map(comp => (
+        <a href={comp.url} class="block bg-white rounded-xl border border-gray-200 p-6 hover:shadow-lg hover:border-amber-300 transition-all">
+          <div class="flex items-start justify-between">
+            <div>
+              <span class="inline-block text-xs font-medium text-amber-600 bg-amber-50 px-2 py-1 rounded mb-2">{comp.category}</span>
+              <h2 class="text-xl font-semibold text-gray-900 mb-2">{comp.title}</h2>
+              <p class="text-gray-600">{comp.description}</p>
+            </div>
+            <svg class="w-5 h-5 text-gray-400 mt-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseLayout>

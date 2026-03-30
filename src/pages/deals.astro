@@ -1,0 +1,398 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ProductCard from '../components/ProductCard.astro';
+import powerStations from '../data/power-stations.json';
+
+const title = "Portable Power Station Deals 2024 — Best Discounts & Sales";
+const description = "Find the best current deals and discounts on portable power stations. Compare prices, track sales, and learn when power stations go on sale (Prime Day, Black Friday, seasonal).";
+
+// Sort products by price
+const products = Array.isArray(powerStations) ? powerStations : (powerStations.products || []);
+const sortedByPrice = [...products].sort((a, b) => a.price - b.price);
+
+// Category filters
+const underFiveHundred = sortedByPrice.filter(p => p.price < 500);
+const premiumPicks = sortedByPrice.filter(p => p.price >= 1500);
+const springSales = sortedByPrice.slice(0, 4);
+
+const lastUpdated = new Date().toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric'
+});
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="deals-container">
+    <Breadcrumbs items={[
+      { label: 'Home', href: '/' },
+      { label: 'Deals', href: '#' }
+    ]} />
+
+    <article class="deals-article">
+      <header class="article-header">
+        <h1>Portable Power Station Deals & Discounts</h1>
+        <p class="last-updated">Last updated: {lastUpdated}</p>
+        <p class="intro-text">
+          Finding the best deal on a portable power station takes strategy. Prices fluctuate throughout the year, with major discounts appearing during Prime Day, Black Friday, and seasonal sales. This guide shows current deals and explains when power stations typically go on sale.
+        </p>
+      </header>
+
+      <section class="content-section">
+        <h2>Current Deals</h2>
+        <p>
+          Below are all portable power stations sorted by price. Click on any product to check for the latest sale prices and current discounts.
+        </p>
+        <p class="deal-note">
+          <strong>Note:</strong> Prices shown are manufacturer MSRP. Click through to retailers for the latest sale prices and promotional offers.
+        </p>
+
+        <div class="product-grid">
+          {sortedByPrice.map(product => (
+            <div class="product-wrapper">
+              <div class="deal-badge">Check for Latest Price</div>
+              <ProductCard product={product} />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="content-section">
+        <h2>Spring Sale Picks</h2>
+        <p>
+          Spring is an excellent time to buy portable power stations. Retailers clear winter inventory and manufacturers launch new spring promotions. Look for 10-20% discounts on popular 2024 models during March through May.
+        </p>
+        <div class="product-grid">
+          {springSales.map(product => (
+            <ProductCard product={product} />
+          ))}
+        </div>
+      </section>
+
+      <section class="content-section">
+        <h2>Best Value Under $500</h2>
+        <p>
+          Budget-conscious shoppers have excellent options under $500. These power stations offer impressive capacity and features without premium pricing. They're perfect for camping trips, light home backup, and road trips.
+        </p>
+        {underFiveHundred.length > 0 ? (
+          <div class="product-grid">
+            {underFiveHundred.map(product => (
+              <ProductCard product={product} />
+            ))}
+          </div>
+        ) : (
+          <p>No power stations available under $500 currently.</p>
+        )}
+      </section>
+
+      <section class="content-section">
+        <h2>Premium Picks ($1500+)</h2>
+        <p>
+          Premium power stations offer flagship performance, expandability, and reliability for serious users. These models are ideal for whole-home backup, off-grid living, and professional applications. While expensive, they provide unmatched capacity and features.
+        </p>
+        {premiumPicks.length > 0 ? (
+          <div class="product-grid">
+            {premiumPicks.map(product => (
+              <ProductCard product={product} />
+            ))}
+          </div>
+        ) : (
+          <p>No premium power stations available at this time.</p>
+        )}
+      </section>
+
+      <section class="content-section">
+        <h2>Price History Tips</h2>
+        <p>
+          Portable power stations follow predictable seasonal pricing patterns. Understanding these trends helps you time your purchase for maximum savings.
+        </p>
+
+        <div class="tips-grid">
+          <div class="tip-card">
+            <h3>Prime Day (July)</h3>
+            <p>Amazon Prime Day in July typically features 15-25% discounts on popular power stations from Jackery, EcoFlow, and other mainstream brands. This is one of the year's best shopping opportunities.</p>
+          </div>
+
+          <div class="tip-card">
+            <h3>Black Friday & Cyber Monday (November)</h3>
+            <p>The biggest sales event of the year. Expect 20-30% discounts across most brands, with some models reaching 35-40% off. Inventory can sell out quickly, so act early if you find your target product.</p>
+          </div>
+
+          <div class="tip-card">
+            <h3>Spring Clearance (March-April)</h3>
+            <p>Retailers clear previous year's stock to make room for new spring launches. This creates opportunities for 10-15% discounts on 2023-2024 models even though they're still excellent choices.</p>
+          </div>
+
+          <div class="tip-card">
+            <h3>New Model Launches</h3>
+            <p>When manufacturers launch new models, they often discount previous generations. Follow brand announcements to catch these transitions—new models may not be significantly better but cost more.</p>
+          </div>
+
+          <div class="tip-card">
+            <h3>Back-to-School (August-September)</h3>
+            <p>Less prominent than Black Friday, but August-September still sees modest 10-15% discounts as retailers target students and prepare for fall camping season.</p>
+          </div>
+
+          <div class="tip-card">
+            <h3>Holiday Season (December)</h3>
+            <p>Gift-buying season creates demand and prices often stabilize or increase slightly. However, last-minute holiday promotions can still offer decent deals, especially on excess inventory.</p>
+          </div>
+
+          <div class="tip-card">
+            <h3>Manufacturer Direct Sales</h3>
+            <p>Brands like EcoFlow and Jackery run their own promotional events independent of retail calendars. Subscribe to brand newsletters for exclusive discounts and flash sales not advertised elsewhere.</p>
+          </div>
+
+          <div class="tip-card">
+            <h3>Bundle Deals</h3>
+            <p>Purchasing a power station with solar panels, expansion batteries, or charging cables bundled together often yields better overall value than buying components separately, even without explicit discounts.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <h2>Deal Alerts</h2>
+        <p>
+          Never miss a price drop again. Subscribe to our email list for deal notifications when your favorite power stations go on sale. We track prices across major retailers and notify you of significant discounts.
+        </p>
+
+        <div class="deal-signup">
+          <form class="signup-form">
+            <input
+              type="email"
+              placeholder="Enter your email address"
+              required
+              aria-label="Email address for deal alerts"
+            />
+            <button type="submit" class="signup-button">Get Deal Alerts</button>
+          </form>
+          <p class="signup-note">
+            We'll never share your email and you can unsubscribe anytime. Expect 1-2 emails per month with exclusive deals and product updates.
+          </p>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <h2>How to Maximize Savings</h2>
+
+        <h3>1. Use Price Tracking Tools</h3>
+        <p>
+          Set up alerts on CamelCamelCamel (Amazon price tracker), Keepa, or similar services. These tools monitor prices and notify you when your target product drops to your desired price point.
+        </p>
+
+        <h3>2. Check Retailer Reward Programs</h3>
+        <p>
+          Amazon Prime members earn cashback through rotating category bonuses. Best Buy members earn rewards points. Check your retailer's loyalty program—you might earn 2-5% back on top of sale prices.
+        </p>
+
+        <h3>3. Use Coupon Codes</h3>
+        <p>
+          Manufacturers often provide coupon codes through email subscribers. Before purchasing, search the product name + "coupon code" to find available discounts. Many codes stack on top of existing sales.
+        </p>
+
+        <h3>4. Monitor Brand Official Sites</h3>
+        <p>
+          Jackery, EcoFlow, Bluetti, and others frequently offer direct promotions on their official websites. Sometimes direct purchases are cheaper than Amazon due to manufacturer incentives.
+        </p>
+
+        <h3>5. Watch for Refurbished Models</h3>
+        <p>
+          Certified refurbished power stations often cost 15-25% less than new units and come with manufacturer warranties. For budget-conscious buyers, refurbished models from reputable sellers offer excellent value.
+        </p>
+
+        <h3>6. Consider Older Models</h3>
+        <p>
+          Last year's models often cost significantly less than new releases despite minimal performance differences. Unless you need the latest features, buying previous generations can save hundreds.
+        </p>
+
+        <h3>7. Bundle Solar and Expansion Batteries</h3>
+        <p>
+          Purchasing expansion batteries or solar panels bundled with the base station sometimes costs less than separate purchases. Calculate total value before buying components individually.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Important Disclaimer</h2>
+        <p>
+          <strong>Prices shown are MSRP (Manufacturer's Suggested Retail Price)</strong> and may not reflect current retail prices. Actual prices vary by retailer, location, and time of purchase. We recommend clicking through to current retailers to verify pricing and availability before purchasing.
+        </p>
+        <p>
+          PowerStation.Guide is a participant in affiliate programs. When you click product links and make purchases through our site, we may earn a commission at no additional cost to you. This helps fund our testing and reviews, but does not influence our product rankings or recommendations.
+        </p>
+      </section>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .deals-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+
+  .article-header {
+    margin-bottom: 3rem;
+  }
+
+  .article-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    color: #1a1a1a;
+  }
+
+  .last-updated {
+    font-size: 0.9rem;
+    color: #999;
+    margin-bottom: 1rem;
+    font-style: italic;
+  }
+
+  .intro-text {
+    font-size: 1.1rem;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 0;
+  }
+
+  .content-section {
+    margin-bottom: 3rem;
+    line-height: 1.8;
+    color: #333;
+  }
+
+  .content-section h2 {
+    font-size: 1.8rem;
+    margin: 2rem 0 1rem;
+    color: #1a1a1a;
+  }
+
+  .content-section h3 {
+    font-size: 1.3rem;
+    margin: 1.5rem 0 0.75rem;
+    color: #1a1a1a;
+  }
+
+  .content-section p {
+    margin-bottom: 1rem;
+  }
+
+  .deal-note {
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+    padding: 1rem;
+    border-radius: 4px;
+    margin-bottom: 2rem;
+  }
+
+  .product-wrapper {
+    position: relative;
+  }
+
+  .deal-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #ff6b6b;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    z-index: 10;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 2rem;
+    margin: 2rem 0;
+  }
+
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin: 2rem 0;
+  }
+
+  .tip-card {
+    background: #f0f4f8;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid #fbbf24;
+  }
+
+  .tip-card h3 {
+    margin-top: 0;
+    color: #1a1a1a;
+    font-size: 1.1rem;
+  }
+
+  .tip-card p {
+    margin-bottom: 0;
+    font-size: 0.95rem;
+    color: #555;
+  }
+
+  .deal-signup {
+    background: #e3f2fd;
+    padding: 2rem;
+    border-radius: 8px;
+    margin: 2rem 0;
+  }
+
+  .signup-form {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .signup-form input {
+    flex: 1;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1rem;
+  }
+
+  .signup-button {
+    padding: 0.75rem 2rem;
+    background: #fbbf24;
+    color: #1a1a1a;
+    border: none;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  .signup-button:hover {
+    background: #f59e0b;
+  }
+
+  .signup-note {
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 768px) {
+    .article-header h1 {
+      font-size: 1.8rem;
+    }
+
+    .content-section h2 {
+      font-size: 1.5rem;
+    }
+
+    .signup-form {
+      flex-direction: column;
+    }
+
+    .tips-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

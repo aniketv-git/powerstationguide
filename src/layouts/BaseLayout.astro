@@ -1,0 +1,69 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import EmailCapture from '../components/EmailCapture.astro';
+import SchemaMarkup from '../components/SchemaMarkup.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  schema?: string;
+}
+
+const { title, description, ogImage, schema } = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const resolvedOgImage = ogImage ?? 'https://placehold.co/1200x630/1e293b/fbbf24?text=PowerStation.Guide';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={resolvedOgImage} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:type" content="website" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Schema Markup -->
+    {schema && <SchemaMarkup schema={JSON.parse(schema)} />}
+  </head>
+  <body class="bg-gray-50 font-sans text-gray-900">
+    <Header />
+
+    <main class="min-h-screen">
+      <slot />
+    </main>
+
+    <!-- Affiliate Disclosure Banner -->
+    <div class="bg-white border-t border-gray-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+        <p class="text-sm text-gray-600 text-center">
+          <span class="font-semibold">Disclosure:</span> PowerStation.Guide is a participant in affiliate programs.
+          When you click product links and make purchases, we may earn a commission.
+        </p>
+      </div>
+    </div>
+
+    <!-- Email Capture -->
+    <EmailCapture />
+
+    <Footer />
+  </body>
+</html>

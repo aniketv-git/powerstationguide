@@ -1,0 +1,463 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import powerStations from '../../data/power-stations.json';
+
+const campingProducts = powerStations
+  .filter(p => p.best_for?.includes('camping') || p.capacity_wh <= 1000)
+  .slice(0, 6);
+
+const title = 'Best Portable Power Stations for Camping';
+const description = 'Complete guide to choosing the right portable power station for camping trips. Real power needs, solar charging, and top recommendations.';
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="use-case-container">
+    <Breadcrumbs items={[
+      { label: 'Home', href: '/' },
+      { label: 'Use Cases', href: '/use-cases' },
+      { label: 'Camping', href: '#' }
+    ]} />
+
+    <article class="use-case-article">
+      <header class="article-header">
+        <h1>{title}</h1>
+        <p class="intro-text">
+          Camping is one of the best use cases for portable power stations. Unlike home backup power or van life, camping trips are temporary but demand reliable, packable solutions. This guide covers everything you need to know about choosing the right power station for your camping adventures.
+        </p>
+      </header>
+
+      <section class="content-section">
+        <h2>Why Camping Demands Specific Power Stations</h2>
+        <p>
+          Camping power needs are different from home backup or van life. You're not powering appliances for days on end—you're keeping your phone charged, running LED lights, powering a portable fan or heater, and potentially running a CPAP machine if you have sleep apnea. The key variables are portability, reliability, and enough capacity to handle a weekend without needing a full recharge.
+        </p>
+        <p>
+          Weight matters more for camping than almost any other use case. You're carrying this power station along with tent, sleeping bag, cooking gear, and water. A 30-pound power station is manageable; an 80-pound unit becomes a serious burden. This is why many experienced campers opt for smaller capacity units (400-700Wh range) that they can realistically carry multiple times.
+        </p>
+        <p>
+          Weather resistance also becomes critical. Camping exposes your gear to humidity, temperature swings, dust, and potentially rain. Quality portable power stations handle these conditions, but cheaper units might not. Look for units with solid casing, sealed ports, and proven durability in outdoor conditions.
+        </p>
+        <p>
+          Finally, camping often means limited opportunities to recharge. Unlike car camping where you have a vehicle charger, backcountry camping may require solar panels. This makes charge speed and solar compatibility essential factors for multi-day trips.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Typical Camping Power Needs</h2>
+        <p>
+          Understanding your actual power consumption is crucial for choosing the right capacity. Let's break down typical camping power draws:
+        </p>
+
+        <div class="power-needs-table">
+          <div class="power-need-item">
+            <div class="power-item-header">
+              <h4>Smartphones & Tablets</h4>
+              <span class="power-draw">15-30Wh per charge</span>
+            </div>
+            <p>A typical smartphone battery is 3,000-4,000mAh at 3.7V, which equals about 15-20Wh. Factor in charging losses and you're looking at 25-30Wh per full charge. For a weekend trip with 2-3 people, plan for 60-90Wh total.</p>
+          </div>
+
+          <div class="power-need-item">
+            <div class="power-item-header">
+              <h4>LED Camping Lights</h4>
+              <span class="power-draw">5-20W continuous</span>
+            </div>
+            <p>Modern LED camping lights draw 5-20W depending on brightness. Running one light for 8 hours uses 40-160Wh. This is significant for multi-day camping, so efficient LED lighting directly extends your power station's effective capacity.</p>
+          </div>
+
+          <div class="power-need-item">
+            <div class="power-item-header">
+              <h4>Portable Fans & Heaters</h4>
+              <span class="power-draw">50-200W continuous</span>
+            </div>
+            <p>Portable fans use 50-100W. Space heaters are much more power-hungry at 750-1500W, but camping heaters are usually smaller and draw 200-400W. Running a heater for 2 hours burns 400-800Wh, a significant draw on a small power station.</p>
+          </div>
+
+          <div class="power-need-item">
+            <div class="power-item-header">
+              <h4>CPAP Machines</h4>
+              <span class="power-draw">30-60W continuous</span>
+            </div>
+            <p>CPAP machines are common among campers with sleep apnea. They draw 30-60W depending on settings. Eight hours of sleep = 240-480Wh consumption. If CPAP is your primary need, this shapes your minimum capacity requirement.</p>
+          </div>
+
+          <div class="power-need-item">
+            <div class="power-item-header">
+              <h4>Laptops & E-readers</h4>
+              <span class="power-draw">20-100W continuous</span>
+            </div>
+            <p>Laptop chargers pull 45-100W depending on the machine. A typical laptop battery is 50-100Wh, so you need 100-150Wh of power station capacity to charge one fully (accounting for loss).</p>
+          </div>
+
+          <div class="power-need-item">
+            <div class="power-item-header">
+              <h4>Portable Bluetooth Speakers</h4>
+              <span class="power-draw">5-10W continuous</span>
+            </div>
+            <p>Wireless speakers draw minimal power, typically 5-10W. They're essentially negligible in your total power budget, making them practical additions to any camping setup.</p>
+          </div>
+        </div>
+
+        <h3>Real-World Weekend Camping Scenario</h3>
+        <p>
+          Let's calculate power needs for a typical 2-night camping trip with 2 people:
+        </p>
+        <ul>
+          <li>Phone charging (2 phones × 30Wh): 60Wh</li>
+          <li>LED lights (8 hours × 10W average): 80Wh per night × 2 nights = 160Wh</li>
+          <li>Portable fan (4 hours × 75W): 300Wh</li>
+          <li>One laptop charge: 120Wh</li>
+          <li>Miscellaneous (small appliances, etc.): 80Wh</li>
+          <li><strong>Total consumption: ~720Wh</strong></li>
+        </ul>
+        <p>
+          This scenario suggests a 700-800Wh power station with some buffer for inefficiency is ideal. You're not maxing out the capacity, but you're using most of it, which is efficient.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>How to Calculate Your Camping Power Needs</h2>
+        <p>
+          Use this formula to size your power station correctly:
+        </p>
+        <div class="calculation-box">
+          <p><strong>Required Capacity = (Watts × Hours of Use) ÷ Efficiency × Safety Buffer</strong></p>
+          <p>Multiply the wattage of each device by how many hours you'll use it. Sum all devices. Divide by 0.85 (typical efficiency). Multiply by 1.2 for a 20% safety buffer.</p>
+        </div>
+
+        <h3>Example Calculation</h3>
+        <p>
+          CPAP machine (50W × 8 hours) + LED light (10W × 8 hours) + Phone charging (30W × 2 hours):
+        </p>
+        <ul>
+          <li>CPAP: 50 × 8 = 400Wh</li>
+          <li>LED light: 10 × 8 = 80Wh</li>
+          <li>Phone: 30 × 2 = 60Wh</li>
+          <li>Subtotal: 540Wh</li>
+          <li>With 15% efficiency loss: 540 ÷ 0.85 = 635Wh</li>
+          <li>With 20% safety buffer: 635 × 1.2 = 762Wh</li>
+          <li><strong>Recommended capacity: 750-800Wh</strong></li>
+        </ul>
+
+        <p>
+          This person should look at power stations in the 750-1000Wh range. Going smaller risks running out of power; going larger adds unnecessary weight.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Solar Charging for Off-Grid Camping</h2>
+        <p>
+          For multi-day backcountry camping or trips where you can't recharge from AC power, solar panels become essential. A portable power station paired with solar panels creates a sustainable off-grid power system that works as long as the sun is shining.
+        </p>
+
+        <h3>Solar Panel Sizing</h3>
+        <p>
+          A 100W solar panel in good sunlight (6 peak sun hours per day) generates about 600Wh of energy daily. This sounds like plenty, but consider:
+        </p>
+        <ul>
+          <li>Angle and orientation losses reduce efficiency by 20-30%</li>
+          <li>Cloudy weather reduces output dramatically (50-80% reduction)</li>
+          <li>Panel temperature affects efficiency (hot panels are less efficient)</li>
+          <li>Charging controller losses (typically 10-15%)</li>
+        </ul>
+
+        <p>
+          In real-world conditions, expect a 100W panel to generate 400-500Wh on a good day and 100-200Wh on a cloudy day. For camping, a single 100W panel is the sweet spot—lightweight, packable, and sufficient for daily power needs.
+        </p>
+
+        <h3>Matching Solar to Your Power Station</h3>
+        <p>
+          The ideal scenario is solar panels that generate roughly 50% of your power station's capacity per day. This allows you to run your devices while simultaneously recharging for the next day.
+        </p>
+        <ul>
+          <li><strong>For 500Wh power station:</strong> Use 100W solar panel (generates ~300-500Wh/day)</li>
+          <li><strong>For 700Wh power station:</strong> Use 100-150W solar (generates ~400-600Wh/day)</li>
+          <li><strong>For 1000Wh power station:</strong> Use 150-200W solar (generates ~600-800Wh/day)</li>
+        </ul>
+
+        <p>
+          Most power stations accept solar input through an MPPT (Maximum Power Point Tracking) controller that optimizes charging. Newer models integrate this; older models might need a separate controller. Always verify compatibility before purchasing.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Tips for Maximizing Battery Life Outdoors</h2>
+
+        <h3>1. Minimize Idle Draw</h3>
+        <p>
+          Power stations consume a small amount of power even when nothing is connected (typically 0.1-0.5W). Over 24 hours, this adds up to 2.4-12Wh of wasted energy. Disconnect devices when fully charged and consider powering down the unit entirely if you won't use it for extended periods.
+        </p>
+
+        <h3>2. Manage Temperature</h3>
+        <p>
+          Lithium batteries perform best at room temperature (50-80°F). Cold camping conditions slow charge/discharge rates and reduce effective capacity. Hot conditions degrade the battery over time. Keep your power station insulated in a foam case or sleeping bag during extreme temperatures.
+        </p>
+
+        <h3>3. Avoid Deep Discharges</h3>
+        <p>
+          Discharging lithium batteries to 0% occasionally is fine, but regularly deep-cycling from 100% to 0% accelerates degradation. On long camping trips, recharge at 20-30% remaining if possible rather than waiting until empty.
+        </p>
+
+        <h3>4. Use Efficient Devices</h3>
+        <p>
+          Not all devices are equal. LED lights are 10x more efficient than incandescent bulbs. Portable fans with variable speeds let you run at lower settings to reduce draw. Choose USB-rechargeable devices over AC-powered ones when practical.
+        </p>
+
+        <h3>5. Charge in Cool Conditions</h3>
+        <p>
+          Charging generates heat. Charge your power station early morning or evening when ambient temperature is lower. Avoid direct sunlight or heat sources during charging to minimize thermal stress on the battery.
+        </p>
+
+        <h3>6. Check Parasitic Draws</h3>
+        <p>
+          Some devices draw power even when off (phantom load). Bluetooth speakers, car chargers with LED indicators, and smart devices all consume small amounts of standby power. Disconnect them when not in use to preserve battery capacity.
+        </p>
+
+        <h3>7. Prioritize High-Demand Loads</h3>
+        <p>
+          Run power-hungry devices (heaters, power tools) during peak sunshine if using solar. Reserve battery for essential lighting and communication devices that run continuously through the night.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <h2>Our Top Camping Power Station Picks</h2>
+        <p>
+          Based on real camping needs, here are the best portable power stations for outdoor trips:
+        </p>
+
+        <div class="recommendation-list">
+          <div class="recommendation-item">
+            <h3>Best Overall for Camping</h3>
+            <p>Look for power stations in the 500-800Wh range. This capacity handles typical weekend camping without excessive weight. Models like these offer the ideal balance of portability and runtime.</p>
+          </div>
+
+          <div class="recommendation-item">
+            <h3>Best for Backpacking</h3>
+            <p>If weight is critical, consider 300-500Wh units. These are genuinely backpackable (under 15 pounds) while still handling phone charging, lights, and emergency communication.</p>
+          </div>
+
+          <div class="recommendation-item">
+            <h3>Best for Car Camping</h3>
+            <p>Car camping allows more weight. A 1000-1500Wh unit gives you enormous flexibility without the portability stress. You're not carrying it far, so capacity becomes the priority.</p>
+          </div>
+
+          <div class="recommendation-item">
+            <h3>Best for Solar Integration</h3>
+            <p>Choose power stations with MPPT controllers and high solar input ratings (100W+). This allows efficient solar charging during the day while you use the battery at night.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <h2>Key Features to Look For</h2>
+        <ul>
+          <li><strong>Lightweight & Compact:</strong> Under 40 pounds for real portability, under 15 pounds for backpacking</li>
+          <li><strong>Fast AC Charging:</strong> 4-6 hours from empty to full so you can prepare quickly before trips</li>
+          <li><strong>Solar Input:</strong> MPPT controller and 100W+ input capacity for off-grid potential</li>
+          <li><strong>Multiple Output Types:</strong> AC outlets, USB-A, USB-C, and 12V DC for maximum device compatibility</li>
+          <li><strong>Weather Resistance:</strong> IP rating of at least IP54 (dust and splash resistant)</li>
+          <li><strong>Good Warranty:</strong> 2+ years indicates confidence in reliability and customer support</li>
+          <li><strong>Clear Display:</strong> Shows remaining capacity percentage and current draw so you can track usage</li>
+          <li><strong>Pass-through Charging:</strong> Ability to charge the unit while powering devices simultaneously</li>
+        </ul>
+      </section>
+
+      <section class="content-section">
+        <h2>Camping Power Calculation Tool</h2>
+        <p>
+          Use our <a href="/power-calculator">portable power calculator</a> to determine your exact camping power needs. Input your devices, usage hours, and trip length to get a personalized capacity recommendation.
+        </p>
+      </section>
+
+      <section class="content-section cta-section">
+        <h2>Ready to Upgrade Your Camping Power?</h2>
+        <p>
+          Browse our recommended camping power stations below and find the perfect match for your adventures. Whether you're a weekend car camper or a backcountry backpacker, there's a power station built for your needs.
+        </p>
+      </section>
+    </article>
+
+    {campingProducts.length > 0 && (
+      <section class="products-section">
+        <h2>Best Portable Power Stations for Camping</h2>
+        <div class="product-grid">
+          {campingProducts.map(product => (
+            <ProductCard product={product} />
+          ))}
+        </div>
+      </section>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  .use-case-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+
+  .article-header {
+    margin-bottom: 3rem;
+  }
+
+  .article-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: #1a1a1a;
+  }
+
+  .intro-text {
+    font-size: 1.1rem;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .content-section {
+    margin-bottom: 3rem;
+    line-height: 1.8;
+    color: #333;
+  }
+
+  .content-section h2 {
+    font-size: 1.8rem;
+    margin: 2rem 0 1rem;
+    color: #1a1a1a;
+  }
+
+  .content-section h3 {
+    font-size: 1.3rem;
+    margin: 1.5rem 0 0.75rem;
+    color: #1a1a1a;
+  }
+
+  .content-section p {
+    margin-bottom: 1rem;
+    text-align: justify;
+  }
+
+  .content-section ul {
+    margin: 1.5rem 0;
+    padding-left: 2rem;
+  }
+
+  .content-section li {
+    margin-bottom: 0.75rem;
+  }
+
+  .power-needs-table {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+
+  .power-need-item {
+    background: #f9f9f9;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid #2196F3;
+  }
+
+  .power-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+  }
+
+  .power-item-header h4 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: #1a1a1a;
+  }
+
+  .power-draw {
+    background: #e3f2fd;
+    color: #1565c0;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .power-need-item p {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+
+  .calculation-box {
+    background: #fff3e0;
+    border: 2px solid #ff9800;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin: 2rem 0;
+  }
+
+  .calculation-box p {
+    margin: 0.5rem 0;
+    font-weight: 500;
+  }
+
+  .recommendation-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+
+  .recommendation-item {
+    background: #e8f5e9;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid #4caf50;
+  }
+
+  .recommendation-item h3 {
+    margin-top: 0;
+    color: #2e7d32;
+  }
+
+  .cta-section {
+    background: #e3f2fd;
+    padding: 2rem;
+    border-radius: 8px;
+    text-align: center;
+  }
+
+  .products-section {
+    margin-top: 4rem;
+    padding-top: 2rem;
+    border-top: 1px solid #eee;
+  }
+
+  .products-section h2 {
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+  }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 2rem;
+  }
+
+  @media (max-width: 768px) {
+    .article-header h1 {
+      font-size: 1.8rem;
+    }
+
+    .content-section h2 {
+      font-size: 1.5rem;
+    }
+
+    .power-item-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+  }
+</style>
